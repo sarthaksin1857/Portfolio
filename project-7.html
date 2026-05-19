@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>InferStream</title>
+    <meta name="description" content="Case study page for InferStream project" />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__content">
+        <div class="header__logo-container">
+          <div class="header__logo-img-cont">
+            <img
+              src="./assets/png/sarthak-singh.png"
+              alt="Sarthak Singh Logo Image"
+              class="header__logo-img"
+            />
+          </div>
+          <span class="header__logo-sub">Sarthak Singh</span>
+        </div>
+        <div class="header__main">
+          <ul class="header__links">
+            <li class="header__link-wrapper">
+              <a href="./index.html" class="header__link"> Home </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#about" class="header__link">About </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#projects" class="header__link">
+                Projects
+              </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#contact" class="header__link"> Contact </a>
+            </li>
+          </ul>
+          <div class="header__main-ham-menu-cont">
+            <img
+              src="./assets/svg/ham-menu.svg"
+              alt="hamburger menu"
+              class="header__main-ham-menu"
+            />
+            <img
+              src="./assets/svg/ham-menu-close.svg"
+              alt="hamburger menu close"
+              class="header__main-ham-menu-close d-none"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="header__sm-menu">
+        <div class="header__sm-menu-content">
+          <ul class="header__sm-menu-links">
+            <li class="header__sm-menu-link">
+              <a href="./index.html"> Home </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#about"> About </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#projects"> Projects </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#contact"> Contact </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <section class="project-cs-hero">
+      <div class="project-cs-hero__content">
+        <h1 class="heading-primary">InferStream</h1>
+        <div class="project-cs-hero__info">
+          <p class="text-primary">
+            A distributed Large Language Model (LLM) inference engine optimized for consumer hardware, featuring continuous batching and highly efficient static KV caching.
+          </p>
+        </div>
+        <div class="project-cs-hero__cta">
+          <a href="https://github.com/sarthaksin1857/InferStream" class="btn btn--bg" target="_blank">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+    <section class="project-details">
+      <div class="main-container">
+        <div class="project-details__content">
+          <div class="project-details__content-main">
+            <div class="project-details__desc">
+              <h3 class="project-details__content-title">Project Overview</h3>
+              <p class="project-details__desc-para">
+                <strong>InferStream</strong> is a custom-built distributed LLM inference system designed to democratize AI compute by running efficiently across standard consumer hardware. Traditional AI deployments rely on massive single-node monolithic servers, which are expensive and resource-intensive. InferStream solves this by decoupling the architecture: a lightweight Coordinator and Web Frontend can be hosted on a low-power device (like a Raspberry Pi), while heavy compute Worker nodes run remotely on powerful laptops or desktops.
+              </p>
+              <p class="project-details__desc-para">
+                The entire system communicates via ultra-fast <strong>gRPC</strong> streams. A central in-memory queue dynamically groups and distributes inference tasks to available workers based on their hardware capacity, all without the overhead of external message brokers like Redis or Kafka.
+              </p>
+
+              <div class="project-details__showcase-img-cont">
+                <img src="./assets/png/InferStream.png" alt="InferStream UI Chat Interface" class="project-details__showcase-img" />
+              </div>
+
+              <h4 class="project-details__content-title" style="margin-top: 40px;">Machine Learning Architecture</h4>
+              
+              <p class="project-details__desc-para">
+                <strong>1. Continuous Batching Engine:</strong> Instead of traditional static batching—where the engine forces all requests in a batch to finish before accepting new ones—InferStream implements a custom <code>ContinuousBatchingEngine</code>. Incoming requests are dynamically slotted into a fixed-size execution pool. The moment a request hits its maximum sequence length or emits an end-of-sequence token, its slot is evicted and instantly "pre-filled" with the next pending request. This completely eliminates idle GPU time, maximizing continuous token throughput.
+              </p>
+              
+              <p class="project-details__desc-para">
+                <strong>2. Static KV Caching (StaticSlotCache):</strong> Managing the Key-Value (KV) cache memory footprint is the biggest challenge in LLM inference. Dynamic allocation often leads to memory fragmentation and Out-Of-Memory (OOM) crashes. InferStream overrides Hugging Face's <code>DynamicCache</code> with a specialized <code>StaticSlotCache</code>. Upon startup, it pre-allocates a massive, perfectly bounded 5-dimensional tensor <code>[layers, slots, heads, max_seq_len, head_dim]</code> directly on the GPU. This ensures perfectly constant memory utilization, guarantees absolute system stability, and enables deterministic, zero-padding batch execution.
+              </p>
+              
+              <p class="project-details__desc-para">
+                <strong>3. Real-Time Observability Stack:</strong> The inference engine is deeply instrumented with <strong>OpenTelemetry</strong>. This provides immediate, real-time insights into execution bottlenecks, exporting critical metrics like <code>time_per_output_token_ms</code> (generation latency) and <code>kv_cache_size_mb</code> to external telemetry collectors like Prometheus and Grafana.
+              </p>
+            </div>
+            
+            <div class="project-details__tools-used">
+              <h3 class="project-details__content-title">Tools Used</h3>
+              <div class="skills">
+                <div class="skills__skill">Python</div>
+                <div class="skills__skill">PyTorch</div>
+                <div class="skills__skill">Hugging Face Transformers</div>
+                <div class="skills__skill">gRPC</div>
+                <div class="skills__skill">Protocol Buffers</div>
+                <div class="skills__skill">FastAPI</div>
+                <div class="skills__skill">OpenTelemetry</div>
+              </div>
+            </div>
+
+            <div class="project-details__links">
+              <h3 class="project-details__content-title">Check it out</h3>
+              <a
+                href="https://github.com/sarthaksin1857/InferStream"
+                class="btn btn--med btn--theme project-details__links-btn"
+                target="_blank"
+                >GitHub Repository</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="main-footer">
+      <div class="main-container">
+        <div class="main-footer__upper">
+          <div class="main-footer__row main-footer__row-1">
+            <h2 class="heading heading-sm main-footer__heading-sm">
+              <span>Social</span>
+            </h2>
+            <div class="main-footer__social-cont">
+              <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sarthak-singh7/">
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/linkedin-ico.png"
+                  alt="icon"
+                />
+              </a>
+              <a target="_blank" rel="noreferrer" href="https://github.com/sarthaksin1857">
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/github-ico.png"
+                  alt="icon"
+                />
+              </a>
+            </div>
+          </div>
+          <div class="main-footer__row main-footer__row-2">
+            <h4 class="heading heading-sm text-lt">Sarthak Singh</h4>
+            <p class="main-footer__short-desc">
+              Software Engineer at Confluent specializing in Distributed Systems and Open Table Formats.
+            </p>
+          </div>
+        </div>
+
+        <div class="main-footer__lower">
+          &copy; Copyright 2021. Made by
+          <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
+            >Ram Maheshwari</a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="./index.js"></script>
+  </body>
+</html>
