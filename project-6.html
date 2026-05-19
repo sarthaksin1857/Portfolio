@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>IcebergDoctor</title>
+    <meta name="description" content="Case study page for IcebergDoctor project" />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__content">
+        <div class="header__logo-container">
+          <div class="header__logo-img-cont">
+            <img
+              src="./assets/png/sarthak-singh.png"
+              alt="Sarthak Singh Logo Image"
+              class="header__logo-img"
+            />
+          </div>
+          <span class="header__logo-sub">Sarthak Singh</span>
+        </div>
+        <div class="header__main">
+          <ul class="header__links">
+            <li class="header__link-wrapper">
+              <a href="./index.html" class="header__link"> Home </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#about" class="header__link">About </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#projects" class="header__link">
+                Projects
+              </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#contact" class="header__link"> Contact </a>
+            </li>
+          </ul>
+          <div class="header__main-ham-menu-cont">
+            <img
+              src="./assets/svg/ham-menu.svg"
+              alt="hamburger menu"
+              class="header__main-ham-menu"
+            />
+            <img
+              src="./assets/svg/ham-menu-close.svg"
+              alt="hamburger menu close"
+              class="header__main-ham-menu-close d-none"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="header__sm-menu">
+        <div class="header__sm-menu-content">
+          <ul class="header__sm-menu-links">
+            <li class="header__sm-menu-link">
+              <a href="./index.html"> Home </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#about"> About </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#projects"> Projects </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#contact"> Contact </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <section class="project-cs-hero">
+      <div class="project-cs-hero__content">
+        <h1 class="heading-primary">IcebergDoctor</h1>
+        <div class="project-cs-hero__info">
+          <p class="text-primary">
+            An advanced diagnostic tool designed for visualizing Apache Iceberg table metadata, measuring read amplification, and optimizing data lakehouse queries.
+          </p>
+        </div>
+        <div class="project-cs-hero__cta">
+          <a href="https://github.com/sarthaksin1857/IcebergDoctor" class="btn btn--bg" target="_blank">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+    <section class="project-details">
+      <div class="main-container">
+        <div class="project-details__content">
+          <div class="project-details__content-main">
+            <div class="project-details__desc">
+              <h3 class="project-details__content-title">Project Overview</h3>
+              <p class="project-details__desc-para">
+                Modern open table formats like <strong>Apache Iceberg</strong> provide rich ACID transaction features, time travel, and hidden partitioning. However, as tables grow, partition layouts evolve, and continuous write/update operations occur, files can become highly fragmented. This fragmentation introduces <strong>read amplification</strong>, significantly slowing down query planning and execution times due to scanning redundant metadata or reading excessive delete tombstones.
+              </p>
+              <p class="project-details__desc-para">
+                <strong>IcebergDoctor</strong> is a forensics and visualization toolchain for Apache Iceberg tables, patterned after the design philosophy of <strong>Java Flight Recorder (JFR)</strong>. It operates in two simple steps: a lightweight Python collector reads Iceberg metadata directly, parses the Avro manifest files, and compiles a single self-contained diagnostics artifact (<code>.icediag.json</code>). A zero-build, static browser viewer then visualizes that artifact through multiple interactive lenses.
+              </p>
+
+              <div class="project-details__showcase-img-cont">
+                <img src="./assets/png/Overview.png" alt="IcebergDoctor Dashboard Overview" class="project-details__showcase-img" />
+              </div>
+
+              <h4 class="project-details__content-title" style="margin-top: 40px;">Key Features</h4>
+              <p class="project-details__desc-para">
+                <strong>1. Metadata Hierarchy Visualization:</strong> Renders an interactive tree-view visualization of the entire Iceberg table metadata layout. Users can inspect the exact manifest list, individual manifest files, their schema, partition specifications, and underlying data/delete files.
+              </p>
+              <p class="project-details__desc-para">
+                <strong>2. Read Amplification Index (RAI):</strong> Measures how much extra data and metadata query engines scan relative to target results. By computing ratios of manifests parsed, scanning of delete files (both Position and Equality deletes), and average data file sizes, IcebergDoctor assigns a health score guiding data layout optimizations.
+              </p>
+              <div class="project-details__showcase-img-cont" style="margin-top: 20px;">
+                <img src="./assets/png/Charts.png" alt="IcebergDoctor Read Amplification Index (RAI) Charts" class="project-details__showcase-img" />
+              </div>
+              <p class="project-details__desc-para">
+                <strong>3. Automated Optimization Findings:</strong> Features built-in detection rules modeled after profiling diagnostics. It flags high-impact table health issues such as manifest list bloat, streaming-write single-file manifest ratios, delete file accumulation, compaction staleness, and high-broadcast delete files, suggesting immediate remediation steps for table compaction and maintenance.
+              </p>
+              <div class="project-details__showcase-img-cont" style="margin-top: 20px;">
+                <img src="./assets/png/Findings_Tab.png" alt="IcebergDoctor Optimization Findings & Alerts" class="project-details__showcase-img" />
+              </div>
+            </div>
+            
+            <div class="project-details__tools-used">
+              <h3 class="project-details__content-title">Tools Used</h3>
+              <div class="skills">
+                <div class="skills__skill">Apache Iceberg</div>
+                <div class="skills__skill">Python</div>
+                <div class="skills__skill">fastavro</div>
+                <div class="skills__skill">JavaScript (ES6)</div>
+                <div class="skills__skill">HTML5</div>
+                <div class="skills__skill">CSS3</div>
+              </div>
+            </div>
+
+            <div class="project-details__links">
+              <h3 class="project-details__content-title">Check it out</h3>
+              <a
+                href="https://github.com/sarthaksin1857/IcebergDoctor"
+                class="btn btn--med btn--theme project-details__links-btn"
+                target="_blank"
+                >GitHub Repository</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="main-footer">
+      <div class="main-container">
+        <div class="main-footer__upper">
+          <div class="main-footer__row main-footer__row-1">
+            <h2 class="heading heading-sm main-footer__heading-sm">
+              <span>Social</span>
+            </h2>
+            <div class="main-footer__social-cont">
+              <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sarthak-singh7/">
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/linkedin-ico.png"
+                  alt="icon"
+                />
+              </a>
+              <a target="_blank" rel="noreferrer" href="https://github.com/sarthaksin1857">
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/github-ico.png"
+                  alt="icon"
+                />
+              </a>
+            </div>
+          </div>
+          <div class="main-footer__row main-footer__row-2">
+            <h4 class="heading heading-sm text-lt">Sarthak Singh</h4>
+            <p class="main-footer__short-desc">
+              Software Engineer at Confluent specializing in Distributed Systems and Open Table Formats.
+            </p>
+          </div>
+        </div>
+
+        <div class="main-footer__lower">
+          &copy; Copyright 2021. Made by
+          <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
+            >Ram Maheshwari</a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="./index.js"></script>
+  </body>
+</html>
