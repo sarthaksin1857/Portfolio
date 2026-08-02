@@ -35,6 +35,9 @@
               <a href="./index.html" class="header__link"> Home </a>
             </li>
             <li class="header__link-wrapper">
+              <a href="./index.html#work" class="header__link">Work </a>
+            </li>
+            <li class="header__link-wrapper">
               <a href="./index.html#about" class="header__link">About </a>
             </li>
             <li class="header__link-wrapper">
@@ -65,6 +68,10 @@
           <ul class="header__sm-menu-links">
             <li class="header__sm-menu-link">
               <a href="./index.html"> Home </a>
+            </li>
+
+            <li class="header__sm-menu-link">
+              <a href="./index.html#work"> Work </a>
             </li>
 
             <li class="header__sm-menu-link">
@@ -115,7 +122,7 @@
               <h4 class="project-details__content-title" style="margin-top: 40px;">Machine Learning Architecture</h4>
               
               <p class="project-details__desc-para">
-                <strong>1. Continuous Batching Engine:</strong> Instead of traditional static batching—where the engine forces all requests in a batch to finish before accepting new ones—InferStream implements a custom <code>ContinuousBatchingEngine</code>. Incoming requests are dynamically slotted into a fixed-size execution pool. The moment a request hits its maximum sequence length or emits an end-of-sequence token, its slot is evicted and instantly "pre-filled" with the next pending request. This completely eliminates idle GPU time, maximizing continuous token throughput.
+                <strong>1. Continuous Batching Engine:</strong> Instead of traditional static batching, where the engine forces all requests in a batch to finish before accepting new ones, InferStream implements a custom <code>ContinuousBatchingEngine</code>. Incoming requests are dynamically slotted into a fixed-size execution pool. The moment a request hits its maximum sequence length or emits an end-of-sequence token, its slot is evicted and instantly "pre-filled" with the next pending request. This completely eliminates idle GPU time, maximizing continuous token throughput.
               </p>
               
               <p class="project-details__desc-para">
@@ -180,7 +187,7 @@
           <div class="main-footer__row main-footer__row-2">
             <h4 class="heading heading-sm text-lt">Sarthak Singh</h4>
             <p class="main-footer__short-desc">
-              Software Engineer at Confluent specializing in Distributed Systems and Open Table Formats.
+              Senior Software Engineer at Confluent specializing in Distributed Systems and Open Table Formats.
             </p>
           </div>
         </div>

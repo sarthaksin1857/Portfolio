@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Sarthak Singh's Portfolio</title>
-    <meta name="description" content="Portfolio Template for Developer" />
+    <title>Sarthak Singh · Distributed Systems Engineer</title>
+    <meta
+      name="description"
+      content="Sarthak Singh, Senior Software Engineer at Confluent building Tableflow, a distributed system that syncs Apache Kafka data into open table formats like Apache Iceberg."
+    />
 
     <link rel="stylesheet" href="css/style.css" />
 
@@ -33,6 +36,9 @@
           <ul class="header__links">
             <li class="header__link-wrapper">
               <a href="./index.html" class="header__link"> Home </a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#work" class="header__link">Work </a>
             </li>
             <li class="header__link-wrapper">
               <a href="./index.html#about" class="header__link">About </a>
@@ -68,6 +74,10 @@
             </li>
 
             <li class="header__sm-menu-link">
+              <a href="./index.html#work"> Work </a>
+            </li>
+
+            <li class="header__sm-menu-link">
               <a href="./index.html#about"> About </a>
             </li>
 
@@ -83,15 +93,31 @@
       </div>
     </header>
     <section class="home-hero">
+      <div class="home-hero__aurora" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
       <div class="home-hero__content">
-        <h1 class="heading-primary">Hey, My name is Sarthak Singh</h1>
+        <span class="home-hero__eyebrow">
+          <span class="dot"></span> Senior Software Engineer @ Confluent · Tableflow
+        </span>
+        <h1 class="heading-primary">
+          Hey, I'm <span class="gradient-text">Sarthak Singh</span>
+        </h1>
+        <p class="home-hero__role">
+          I build distributed systems that move data at scale.
+        </p>
         <div class="home-hero__info">
           <p class="text-primary">
-            This is my personal website which showcases a little bit about me and projects I have completed
+            I work on <strong>Tableflow</strong>, a distributed system that
+            continuously syncs Apache Kafka streams into open table formats like
+            Apache Iceberg, bridging the operational and analytical worlds.
           </p>
         </div>
         <div class="home-hero__cta">
-          <a href="./#projects" class="btn btn--bg">Projects</a>
+          <a href="./#work" class="btn btn--bg btn--theme">What I Do</a>
+          <a href="./#projects" class="btn btn--bg btn--theme-inv">Projects</a>
         </div>
       </div>
       <div class="home-hero__socials">
@@ -118,9 +144,160 @@
         <div class="mouse"></div>
       </div>
     </section>
+    <section id="work" class="work sec-pad">
+      <div class="main-container">
+        <h2 class="heading heading-sec heading-sec__mb-med reveal">
+          <span class="heading-sec__main">Impact</span>
+          <span class="heading-sec__sub">
+            The majority of my experience is in distributed data infrastructure.
+            At Confluent I build Tableflow, and here is the mark it has made.
+          </span>
+        </h2>
+
+        <p class="work__lead reveal">
+          <strong>Tableflow</strong> makes streaming data instantly queryable. A
+          single <span class="work__hl">Apache Kafka</span> topic is continuously
+          materialized into <span class="work__hl">Apache Iceberg</span> and
+          <span class="work__hl">Delta Lake</span> at the same time, handling
+          schema evolution, compaction, and exactly-once delivery so operational
+          data lands in the analytical world with zero pipelines to maintain.
+        </p>
+
+        <!-- Animated pipeline: one Kafka topic -> Tableflow -> Iceberg + Delta -->
+        <div class="pipeline reveal" aria-hidden="true">
+          <div class="pipeline__node pipeline__node--kafka">
+            <div class="pipeline__badge">
+              <svg class="pipeline__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="10" y1="6" x2="10" y2="26" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="10" y1="16" x2="21" y2="7.5" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
+                <line x1="10" y1="16" x2="21" y2="24.5" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="10" cy="16" r="2.9" fill="#E7EDF5"/>
+                <circle cx="21.5" cy="7" r="3.1" fill="#E7EDF5"/>
+                <circle cx="21.5" cy="25" r="3.1" fill="#E7EDF5"/>
+              </svg>
+            </div>
+            <span class="pipeline__label">Apache Kafka</span>
+            <span class="pipeline__sub">Single topic</span>
+          </div>
+
+          <div class="pipeline__wire">
+            <span class="pipeline__packet"></span>
+            <span class="pipeline__packet"></span>
+            <span class="pipeline__packet"></span>
+          </div>
+
+          <div class="pipeline__node pipeline__node--tableflow">
+            <div class="pipeline__badge pipeline__badge--brand">
+              <img
+                src="./assets/png/tableflow-logo.png"
+                alt="Confluent Tableflow logo"
+                class="pipeline__logo pipeline__logo--img"
+              />
+            </div>
+            <span class="pipeline__label">Tableflow</span>
+            <span class="pipeline__sub">Continuous sync</span>
+          </div>
+
+          <!-- fork: Tableflow materializes to two formats at once -->
+          <div class="pipeline__fork"></div>
+
+          <div class="pipeline__outputs">
+            <div class="pipeline__out-slot">
+              <div class="pipeline__wire pipeline__wire--branch">
+                <span class="pipeline__packet"></span>
+                <span class="pipeline__packet"></span>
+              </div>
+              <div class="pipeline__node pipeline__node--iceberg">
+                <div class="pipeline__badge">
+                  <svg class="pipeline__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M8 16 H24 L20 22 L16 29 L12 22 Z" fill="#1C6FA6"/>
+                    <path d="M16 4 L22.5 16 H9.5 Z" fill="#7FC4EC"/>
+                    <path d="M16 4 L16 16 H9.5 Z" fill="#A9DBF6"/>
+                  </svg>
+                </div>
+                <span class="pipeline__label">Apache Iceberg</span>
+                <span class="pipeline__sub">Open table format</span>
+              </div>
+            </div>
+
+            <div class="pipeline__out-slot">
+              <div class="pipeline__wire pipeline__wire--branch">
+                <span class="pipeline__packet"></span>
+                <span class="pipeline__packet"></span>
+              </div>
+              <div class="pipeline__node pipeline__node--delta">
+                <div class="pipeline__badge">
+                  <svg class="pipeline__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M16 5 L27 26 H16 Z" fill="#1C7E9C"/>
+                    <path d="M16 5 L16 26 H5 Z" fill="#40B7CA"/>
+                  </svg>
+                </div>
+                <span class="pipeline__label">Delta Lake</span>
+                <span class="pipeline__sub">Open table format</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work__grid work__grid--stats">
+          <div class="stat reveal">
+            <div class="stat__num">
+              <span class="stat__value" data-count="500">500</span
+              ><span class="stat__unit">TB+</span>
+            </div>
+            <div class="stat__label">Ingested per day</div>
+            <p class="stat__desc">
+              Kafka streams continuously materialized into open tables at massive
+              scale.
+            </p>
+          </div>
+
+          <div class="stat reveal">
+            <div class="stat__num">
+              <span class="stat__prefix">~</span
+              ><span class="stat__value" data-count="1">1</span
+              ><span class="stat__unit">min</span>
+            </div>
+            <div class="stat__label">Data freshness</div>
+            <p class="stat__desc">
+              Writes land query-ready in Iceberg and Delta in as little as a
+              minute.
+            </p>
+          </div>
+
+          <div class="stat reveal">
+            <div class="stat__num stat__num--text">GA</div>
+            <div class="stat__label">Pre-production to general availability</div>
+            <p class="stat__desc">
+              Drove Tableflow from early development to GA as a core Confluent
+              product.
+            </p>
+          </div>
+
+          <div class="stat reveal">
+            <div class="stat__num stat__num--text">Platform</div>
+            <div class="stat__label">Confluent's unified storage layer</div>
+            <p class="stat__desc">
+              Other products, such as Flink snapshot queries, build directly on
+              Tableflow's materialized tables.
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 5rem;" class="reveal">
+          <a
+            href="https://www.confluent.io/product/tableflow/"
+            target="_blank"
+            rel="noreferrer"
+            class="btn btn--med btn--theme"
+            >Explore Tableflow</a
+          >
+        </div>
+      </div>
+    </section>
     <section id="about" class="about sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
+        <h2 class="heading heading-sec heading-sec__mb-med reveal">
           <span class="heading-sec__main">About Me</span>
           <span class="heading-sec__sub">
           As a former computer engineering student passionate about computer science and business, I am interested in backend programming
@@ -130,31 +307,26 @@
           </span>
         </h2>
         <div class="about__content">
-          <div class="about__content-main">
+          <div class="about__content-main reveal">
             <h3 class="about__content-title">Get to know me!</h3>
             <div class="about__content-details">
               <p class="about__content-details-para">
-                Hey! my name is 
-                <strong>Sarthak Singh</strong>
-                and I'm a <strong> Backend Developer </strong> located in
-                Chicago, Illinois. I've done a variety of
-                backend, full stack, and AI infrastructure projects, as well as 
-                a <strong> distributed systems </strong> research paper. 
+                Hey! My name is <strong>Sarthak Singh</strong> and I'm a
+                <strong>backend &amp; distributed systems engineer</strong> based
+                in Chicago, Illinois. I've shipped a range of backend, full-stack,
+                and AI-infrastructure projects, and authored a
+                <strong>distributed systems</strong> research paper.
               </p>
               <p class="about__content-details-para">
-                I graduated from the university of Illinois Urbana-Champaign with a Degree in Computer 
-                Engineering in May, 2024. Currently I work at <strong> Confluent </strong> on the Tableflow team as a Software Engineer II.
+                I graduated from the University of Illinois Urbana-Champaign with a
+                degree in Computer Engineering in May 2024. Today I'm a
+                <strong>Senior Software Engineer at Confluent</strong>, building
+                Tableflow on the streaming data infrastructure team.
               </p>
-<a href="./#contact" class="btn btn--med btn--theme dynamicBgClr" style="margin-bottom: 20px;">Contact</a>
-              <h3 class="about__content-title">About tableflow</h3>
-              <p class="about__content-details-para">
-                Tableflow is a product which allows those with Apache Kafka topics to instantly turn them into Apache Iceberg topics. 
-                This product makes operational data accessible to the analytical world. 
-<a href="https://www.confluent.io/product/tableflow/" target="_blank" class="btn btn--med btn--theme dynamicBgClr" style="margin-top: 20px;">Learn more about it here</a>
-              </p>
+              <a href="./#contact" class="btn btn--med btn--theme">Get in touch</a>
             </div>
           </div>
-          <div class="about__content-skills">
+          <div class="about__content-skills reveal">
             <h3 class="about__content-title">My Skills</h3>
             <div class="skills">
               <div class="skills__skill">Apache Kafka</div>
@@ -173,10 +345,12 @@
               <div class="skills__skill">Apache Avro</div>
               <div class="skills__skill">Parquet</div>
             </div>
-            <h3 class="about__content-title">My Languages</h3>
+            <h3 class="about__content-title" style="margin-top: 3rem;">My Languages</h3>
+            <div class="skills">
               <div class="skills__skill">Java</div>
               <div class="skills__skill">Golang</div>
               <div class="skills__skill">Python</div>
+            </div>
           </div>
           
         </div>
@@ -184,14 +358,15 @@
     </section>
     <section id="projects" class="projects sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg">
+        <h2 class="heading heading-sec heading-sec__mb-bg reveal">
           <span class="heading-sec__main">Projects</span>
           <span class="heading-sec__sub">
-            I have focused on creating project which have real world use cases and those that can stand the test of the time
+            A selection of systems I've built, focused on real-world use cases
+            and designed to stand the test of time.
           </span>
         </h2>
         <div class="projects__content">
-          <div class="projects__row">
+          <div class="projects__row reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/InferStream.png"
@@ -213,7 +388,7 @@
               >
             </div>
           </div>
-          <div class="projects__row">
+          <div class="projects__row reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/Overview.png"
@@ -235,7 +410,7 @@
               >
             </div>
           </div>
-          <div class="projects__row">
+          <div class="projects__row reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/ConfluxDesign.png"
@@ -260,7 +435,7 @@
               >
             </div>
           </div>
-          <div class="projects__row">
+          <div class="projects__row reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/CreditCardPayoff.png"
@@ -285,7 +460,7 @@
               >
             </div>
           </div>
-          <div class="projects__row">
+          <div class="projects__row reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/HandGestureDetection.png"
@@ -309,7 +484,7 @@
               >
             </div>
           </div>
-        <div class="projects__row">
+        <div class="projects__row reveal">
           <div class="projects__row-img-cont">
             <img src="./assets/png/TechSocial.png" alt="Software Screenshot" class="projects__row-img"
               loading="lazy" />
@@ -324,7 +499,7 @@
             <a href="./project-4.html" class="btn btn--med btn--theme dynamicBgClr" target="_blank">Learn More</a>
           </div>
         </div>
-        <div class="projects__row">
+        <div class="projects__row reveal">
           <div class="projects__row-img-cont">
             <img src="./assets/png/us_map1.png" alt="Software Screenshot" class="projects__row-img"
               loading="lazy" />
@@ -342,15 +517,35 @@
         </div>
       </div>
     </section>
-    <section id="contact" class="contact sec-pad dynamicBg">
+    <section id="contact" class="contact sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main heading-sec__main--lt">Contact</span>
-          <span class="heading-sec__sub heading-sec__sub--lt">
-            If you are interested in any of the projects or just want to reach out, I would love to 
-            hear from you! My email is singhsarthak09@gmail.com or you can connect with me on Linkedin.
+        <h2 class="heading heading-sec heading-sec__mb-med reveal">
+          <span class="heading-sec__main">Get In Touch</span>
+          <span class="heading-sec__sub">
+            Interested in my work, have a distributed-systems problem to chat
+            about, or just want to say hi? I'd love to hear from you.
           </span>
         </h2>
+        <div style="text-align: center;" class="reveal">
+          <a class="contact__email" href="mailto:singhsarthak09@gmail.com"
+            >singhsarthak09@gmail.com</a
+          >
+          <div style="margin-top: 3.5rem;">
+            <a
+              href="mailto:singhsarthak09@gmail.com"
+              class="btn btn--med btn--theme"
+              >Email Me</a
+            >
+            <a
+              href="https://www.linkedin.com/in/sarthak-singh7/"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn--med btn--theme-inv"
+              style="margin-left: 1.2rem;"
+              >LinkedIn</a
+            >
+          </div>
+        </div>
       </div>
     </section>
     <footer class="main-footer">
@@ -379,18 +574,15 @@
           </div>
           <div class="main-footer__row main-footer__row-2">
             <h4 class="heading heading-sm text-lt">Sarthak Singh</h4>
-            <p class="main-footer__short-desc">
-              I'll put something here eventually
-            </p>
           </div>
         </div>
 
-        <!-- If you give me some credit or shoutout here by linking to my website, then it will be a big thing for me and will help me a lot :) -->
         <div class="main-footer__lower">
-          &copy; Copyright 2021. Made by
+          &copy; 2026 Sarthak Singh. Built on the
           <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
-            >Ram Maheshwari</a
+            >Dopefolio</a
           >
+          template.
         </div>
       </div>
     </footer>

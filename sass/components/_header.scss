@@ -2,15 +2,16 @@
   position: fixed;
   width: 100%;
   z-index: 1000;
-  background: #000;
-  background: #fff;
-  box-shadow: 0 10px 100px rgba(0, 0, 0, 0.1);
+  background: rgba(10, 14, 23, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid $border;
 
   &__content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 5rem;
+    padding: 0.8rem 5rem;
     @include respond(tab-port) {
       padding: 0 2rem;
     }
@@ -20,24 +21,26 @@
     display: flex;
     align-items: center;
     cursor: pointer;
-    color: #333;
-    transition: color .3s;
+    color: $textPrimary;
+    transition: color 0.3s;
 
     &:hover {
-      color: $themeClrPrimary;
+      color: $accentBlue;
     }
   }
   &__logo-img-cont {
-    width: 5rem;
-    height: 5rem;
-    border-radius: 50px;
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 50%;
     overflow: hidden;
     margin-right: 1.5rem;
-    background: $themeClrPrimary;
+    background: $accentGradient;
+    padding: 2px;
+    box-shadow: 0 0 0 1px $borderStrong, 0 0 18px rgba(75, 139, 255, 0.35);
 
     @include respond(tab-port) {
-      width: 4.5rem;
-      height: 4.5rem;
+      width: 4.2rem;
+      height: 4.2rem;
       margin-right: 1.2rem;
     }
   }
@@ -47,9 +50,10 @@
     object-fit: cover;
     object-position: center;
     display: block;
+    border-radius: 50%;
   }
   &__logo-sub {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 1px;
@@ -61,28 +65,44 @@
     }
   }
   &__link {
-    padding: 2.2rem 3rem;
+    padding: 2rem 2.4rem;
     display: inline-block;
-    font-size: 1.6rem;
-    color: #333;
+    font-size: 1.5rem;
+    color: $textSecondary;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 700;
-    transition: color .3s;
+    transition: color 0.3s;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 4.8rem);
+      height: 2px;
+      background: $accentGradient;
+      border-radius: 2px;
+      transition: transform 0.3s ease;
+    }
 
     &:hover {
-      color: $themeClrPrimary;
+      color: $textPrimary;
+      &::after {
+        transform: translateX(-50%) scaleX(1);
+      }
     }
     @include respond(tab-port) {
-      padding: 3rem 1.8rem;
-      font-size: 1.5rem;
+      padding: 2.6rem 1.6rem;
+      font-size: 1.4rem;
     }
   }
 
   &__main-ham-menu-cont {
     display: none;
     width: 3rem;
-
     padding: 2.2rem 0;
 
     @include respond(phone) {
@@ -91,27 +111,28 @@
   }
   &__main-ham-menu {
     width: 100%;
+    filter: invert(1);
   }
   &__main-ham-menu-close {
     width: 100%;
+    filter: invert(1);
   }
 
   &__sm-menu {
-    background: #fff;
+    background: rgba(12, 17, 32, 0.98);
+    backdrop-filter: blur(14px);
     position: absolute;
     width: 100%;
     top: 100%;
     visibility: hidden;
     opacity: 0;
-    transition: all .3s;
-    box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
-    -webkit-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
-    -moz-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+    border-bottom: 1px solid $border;
 
     &--active {
       visibility: hidden;
       opacity: 0;
-   
+
       @include respond(phone) {
         visibility: visible;
         opacity: 1;
@@ -124,21 +145,21 @@
       text-decoration: none;
       padding: 2.5rem 3rem;
       font-size: 1.6rem;
-      color: #333;
+      color: $textSecondary;
       text-align: right;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid $border;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 2px;
-      transition: color .3s;
-      
+      transition: color 0.3s;
+
       &:hover {
-        color: $themeClrPrimary;
+        color: $accentBlue;
       }
     }
     &:first-child {
       a {
-        border-top: 1px solid #eee;
+        border-top: 1px solid $border;
       }
     }
   }

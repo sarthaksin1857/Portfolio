@@ -1,3 +1,33 @@
-$themeClrPrimary: #0062b9;
+// ============================================================
+//  DARK THEME DESIGN TOKENS
+// ============================================================
 
-$commonBorderRadius: 5px;
+// --- Brand / accent ---
+$themeClrPrimary: #4b8bff; // electric blue (kept name for legacy usage)
+$accentBlue: #4b8bff;
+$accentCyan: #22d3ee;
+$accentViolet: #8b7bff;
+
+// Streaming-data gradient used for highlights, buttons, headings underline
+$accentGradient: linear-gradient(135deg, #4b8bff 0%, #22d3ee 100%);
+$accentGradientSoft: linear-gradient(135deg, rgba(75, 139, 255, 0.18), rgba(34, 211, 238, 0.18));
+
+// --- Surfaces (dark) ---
+$bg: #0a0e17; // page base
+$bgAlt: #0c1120; // alternating section
+$surface: #111827; // cards / elevated
+$surface2: #161f33; // hover / raised
+$border: rgba(255, 255, 255, 0.08);
+$borderStrong: rgba(255, 255, 255, 0.14);
+
+// --- Text ---
+$textPrimary: #e6edf6;
+$textSecondary: #9aa7bd;
+$textMuted: #6b7688;
+
+// --- Effects ---
+$commonBorderRadius: 12px;
+$radiusSm: 8px;
+$radiusLg: 20px;
+$glow: 0 0 40px rgba(75, 139, 255, 0.25);
+$cardShadow: 0 20px 45px -20px rgba(0, 0, 0, 0.8);

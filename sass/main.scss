@@ -1,6 +1,6 @@
 @import 'abstracts/variables';
 @import 'abstracts/mixins';
-
+@import 'abstracts/animations';
 
 @import 'base/base';
 
@@ -13,10 +13,4 @@
 @import 'components/footer';
 @import 'components/skills';
 @import 'components/mouse-scroll';
-
-
-
-
-
-
-
+@import 'components/work';

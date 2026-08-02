@@ -1,6 +1,8 @@
 .main-footer {
-  background: #000;
-  color: #fff;
+  background: $bgAlt;
+  color: $textPrimary;
+  border-top: 1px solid $border;
+
   &__upper {
     display: flex;
     justify-content: space-between;
@@ -30,37 +32,55 @@
 
   &__short-desc {
     margin-top: 2rem;
-    color: #eee;
+    color: $textSecondary;
     font-size: 1.5rem;
     line-height: 1.7;
   }
 
   &__social-cont {
     margin-top: 2rem;
+    display: flex;
+    gap: 1.2rem;
   }
 
   &__icon {
-    margin-right: 1rem;
-    width: 2.5rem;
+    width: 2.4rem;
+    padding: 1rem;
+    box-sizing: content-box;
+    border: 1px solid $border;
+    border-radius: 50%;
+    background: $surface;
+    transition: border-color 0.25s ease, transform 0.25s ease,
+      background 0.25s ease;
+
+    &:hover {
+      border-color: rgba(75, 139, 255, 0.5);
+      background: $surface2;
+      transform: translateY(-3px);
+    }
     &--mr-none {
       margin-right: 0;
     }
   }
 
   &__lower {
-    padding: 4rem 0;
-    border-top: 1px solid #444;
-    color: #eee;
-    font-size: 1.2rem;
-    text-align: left;
+    padding: 3.5rem 0;
+    border-top: 1px solid $border;
+    color: $textMuted;
+    font-size: 1.3rem;
     text-align: center;
     a {
-      text-decoration: underline;
-      font-weight: bold;
-      margin-left: 2px;
+      color: $textSecondary;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 4px;
+      transition: color 0.25s;
+      &:hover {
+        color: $accentBlue;
+      }
     }
     @include respond(tab-port) {
-      padding: 3.5rem 0;
+      padding: 3rem 0;
     }
   }
 }

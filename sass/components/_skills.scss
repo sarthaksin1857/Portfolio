@@ -1,14 +1,24 @@
 .skills {
   display: flex;
   flex-wrap: wrap;
+  gap: 1.2rem;
+
   &__skill {
-    padding: 1rem 2rem;
-    margin-bottom: 1.5rem;
-    margin-right: 1.5rem;
-    font-size: 1.6rem;
-    background: rgba(#999, 0.2);
-    border-radius: $commonBorderRadius;
+    padding: 0.9rem 1.8rem;
+    font-size: 1.5rem;
+    background: rgba(75, 139, 255, 0.06);
+    border: 1px solid $border;
+    border-radius: 999px;
     font-weight: 600;
-    color: #777;
+    color: $textSecondary;
+    transition: border-color 0.25s ease, color 0.25s ease,
+      background 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      color: $textPrimary;
+      border-color: rgba(75, 139, 255, 0.5);
+      background: rgba(75, 139, 255, 0.12);
+      transform: translateY(-2px);
+    }
   }
 }

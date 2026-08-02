@@ -1,0 +1,73 @@
+// ============================================================
+//  SHARED KEYFRAMES
+// ============================================================
+@keyframes floatBlob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4rem, 3rem) scale(1.12);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+// data packet traveling left -> right along a horizontal wire
+@keyframes flowX {
+  0% {
+    left: -6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+
+// data packet traveling top -> bottom (mobile / vertical layout)
+@keyframes flowY {
+  0% {
+    top: -6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 104%;
+    opacity: 0;
+  }
+}
+
+@keyframes nodeGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px $border, 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(75, 139, 255, 0.4),
+      0 18px 50px -18px rgba(75, 139, 255, 0.45);
+  }
+}
