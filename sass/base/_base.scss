@@ -1,3 +1,61 @@
+:root {
+  --bg: #09090b;
+  --bg-alt: #0d0d10;
+  --surface: #111114;
+  --surface-hover: #17171c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent: #38bdf8;
+  --accent-2: #22d3ee;
+  --accent-soft: rgba(56, 189, 248, 0.1);
+  --accent-border: rgba(56, 189, 248, 0.35);
+  --status-green: #34d399;
+
+  --header-bg: rgba(9, 9, 11, 0.8);
+  --grid-dot: rgba(255, 255, 255, 0.055);
+  --spotlight: rgba(255, 255, 255, 0.045);
+  --glow: 0 0 36px rgba(56, 189, 248, 0.18);
+  --card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  --btn-theme-text: #09090b;
+  --pipeline-bg: linear-gradient(180deg, rgba(17, 17, 20, 0.9), rgba(11, 11, 14, 0.9));
+  --kafka-stroke: #f4f4f5;
+  --icon-filter: none;
+}
+
+[data-theme='light'] {
+  --bg: #fafaf9;
+  --bg-alt: #f4f4f2;
+  --surface: #ffffff;
+  --surface-hover: #f7f7f5;
+  --border: rgba(17, 19, 21, 0.09);
+  --border-strong: rgba(17, 19, 21, 0.18);
+
+  --text-primary: #111315;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  --accent: #0284c7;
+  --accent-2: #0891b2;
+  --accent-soft: rgba(2, 132, 199, 0.08);
+  --accent-border: rgba(2, 132, 199, 0.35);
+  --status-green: #10b981;
+
+  --header-bg: rgba(250, 250, 249, 0.85);
+  --grid-dot: rgba(17, 19, 21, 0.07);
+  --spotlight: rgba(2, 132, 199, 0.05);
+  --glow: 0 0 30px rgba(2, 132, 199, 0.12);
+  --card-shadow: 0 14px 32px -20px rgba(17, 19, 21, 0.14);
+  --btn-theme-text: #ffffff;
+  --pipeline-bg: linear-gradient(180deg, #ffffff, #f5f5f4);
+  --kafka-stroke: #111315;
+  --icon-filter: invert(1);
+}
+
 *,
 *::after,
 *::before {
@@ -8,8 +66,7 @@
 }
 
 html {
-  // This defines what 1rem is
-  font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
+  font-size: 62.5%; // 1rem = 10px
   scroll-behavior: smooth;
 
   @include respond(tab-land) {
@@ -21,21 +78,22 @@ html {
   }
 
   @include respond(big-desktop) {
-    font-size: 65%;
+    font-size: 64%;
   }
 }
 
 body {
   box-sizing: border-box;
   position: relative;
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: hidden;
   overflow-y: scroll;
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: $fontSans;
   background-color: $bg;
   color: $textPrimary;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -64,32 +122,29 @@ textarea {
 }
 
 code {
-  font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
-  font-size: 0.9em;
+  font-family: $fontMono;
+  font-size: 0.88em;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  background: rgba(75, 139, 255, 0.12);
-  color: $accentCyan;
+  background: var(--accent-soft);
+  color: $accentBlue;
   border: 1px solid $border;
 }
 
 // --- Custom scrollbar ---
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
   background: $bg;
 }
 ::-webkit-scrollbar-thumb {
-  background: #23304a;
+  background: var(--border-strong);
   border-radius: 10px;
   border: 2px solid $bg;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #2f3f60;
-}
 
 ::selection {
-  background: rgba(75, 139, 255, 0.35);
-  color: #fff;
+  background: rgba(56, 189, 248, 0.28);
+  color: $textPrimary;
 }

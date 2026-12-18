@@ -7,26 +7,37 @@
     <title>Sarthak Singh · Distributed Systems Engineer</title>
     <meta
       name="description"
-      content="Sarthak Singh, Senior Software Engineer at Confluent building Tableflow, a distributed system that syncs Apache Kafka data into open table formats like Apache Iceberg."
+      content="Sarthak Singh, Senior Software Engineer at Confluent building Tableflow, a distributed storage engine that materializes Apache Kafka streams into Apache Iceberg and Delta Lake."
     />
 
-    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css?v=5" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="header">
       <div class="header__content">
         <div class="header__logo-container">
           <div class="header__logo-img-cont">
             <img
-              src="./assets/png/sarthak-singh.png"
-              alt="Ram Maheshwari Logo Image"
+              src="https://github.com/sarthaksin1857.png"
+              onerror="this.onerror=null;this.src='./assets/png/sarthak-singh.png';"
+              alt="Sarthak Singh"
               class="header__logo-img"
             />
           </div>
@@ -35,23 +46,32 @@
         <div class="header__main">
           <ul class="header__links">
             <li class="header__link-wrapper">
-              <a href="./index.html" class="header__link"> Home </a>
+              <a href="./index.html#work" class="header__link">Work</a>
             </li>
             <li class="header__link-wrapper">
-              <a href="./index.html#work" class="header__link">Work </a>
+              <a href="./index.html#about" class="header__link">About</a>
             </li>
             <li class="header__link-wrapper">
-              <a href="./index.html#about" class="header__link">About </a>
+              <a href="./index.html#projects" class="header__link">Projects</a>
             </li>
             <li class="header__link-wrapper">
-              <a href="./index.html#projects" class="header__link">
-                Projects
-              </a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="./index.html#contact" class="header__link"> Contact </a>
+              <a href="./index.html#contact" class="header__link">Contact</a>
             </li>
           </ul>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
           <div class="header__main-ham-menu-cont">
             <img
               src="./assets/svg/ham-menu.svg"
@@ -70,110 +90,155 @@
         <div class="header__sm-menu-content">
           <ul class="header__sm-menu-links">
             <li class="header__sm-menu-link">
-              <a href="./index.html"> Home </a>
+              <a href="./index.html#work">Work</a>
             </li>
-
             <li class="header__sm-menu-link">
-              <a href="./index.html#work"> Work </a>
+              <a href="./index.html#about">About</a>
             </li>
-
             <li class="header__sm-menu-link">
-              <a href="./index.html#about"> About </a>
+              <a href="./index.html#projects">Projects</a>
             </li>
-
             <li class="header__sm-menu-link">
-              <a href="./index.html#projects"> Projects </a>
-            </li>
-
-            <li class="header__sm-menu-link">
-              <a href="./index.html#contact"> Contact </a>
+              <a href="./index.html#contact">Contact</a>
             </li>
           </ul>
         </div>
       </div>
     </header>
+
     <section class="home-hero">
-      <div class="home-hero__aurora" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="home-hero__content">
-        <span class="home-hero__eyebrow">
-          <span class="dot"></span> Senior Software Engineer @ Confluent · Tableflow
-        </span>
-        <h1 class="heading-primary">
-          Hey, I'm <span class="gradient-text">Sarthak Singh</span>
-        </h1>
-        <p class="home-hero__role">
-          I build distributed systems that move data at scale.
-        </p>
-        <div class="home-hero__info">
-          <p class="text-primary">
-            I work on <strong>Tableflow</strong>, a distributed system that
-            continuously syncs Apache Kafka streams into open table formats like
-            Apache Iceberg, bridging the operational and analytical worlds.
-          </p>
+      <div class="main-container">
+        <div class="home-hero__grid">
+          <div class="home-hero__left">
+            <span class="home-hero__eyebrow">
+              <span class="dot"></span> Senior Software Engineer @ Confluent · Tableflow
+            </span>
+            <h1 class="heading-primary">Sarthak Singh</h1>
+            <p class="home-hero__role">
+              I build distributed storage and streaming infrastructure at cloud scale.
+            </p>
+            <div class="home-hero__info">
+              <p class="text-primary">
+                At Confluent, I architect core storage, compaction, and cloud execution
+                systems for <strong>Tableflow</strong>, running across 3 clouds and 90+ regions.
+              </p>
+            </div>
+            <div class="home-hero__cta">
+              <a href="./#work" class="btn btn--bg btn--theme">Explore My Work</a>
+              <a href="./tableflow.html" class="btn btn--bg btn--theme-inv">Tableflow Deep Dive →</a>
+            </div>
+            <div class="home-hero__links-row">
+              <a
+                href="https://github.com/sarthaksin1857"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub ↗</a
+              >
+              <a
+                href="https://www.linkedin.com/in/sarthak-singh7/"
+                target="_blank"
+                rel="noreferrer"
+                >LinkedIn ↗</a
+              >
+              <a href="mailto:singhsarthak09@gmail.com">Email ↗</a>
+            </div>
+          </div>
+
+          <aside class="hero-stage" data-parallax aria-label="Engineering overview">
+            <div class="hero-stage__float hero-stage__float--top">
+              <span class="pill-dot"></span>
+              <span><strong>30s</strong> freshness</span>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-card__bar">
+                <span>tableflow.telemetry</span>
+                <span class="hero-card__dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+              </div>
+              <div class="hero-card__viz" aria-hidden="true">
+                <div class="hero-card__viz-header">
+                  <span class="hero-card__viz-title">Kafka Materialization</span>
+                  <span class="hero-card__viz-metric">1M+ rec/s</span>
+                </div>
+                <div class="hero-card__bars">
+                  <span style="height: 46%"></span>
+                  <span style="height: 62%"></span>
+                  <span style="height: 54%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 68%"></span>
+                  <span style="height: 84%"></span>
+                  <span style="height: 74%"></span>
+                  <span style="height: 92%"></span>
+                  <span style="height: 80%"></span>
+                  <span style="height: 96%"></span>
+                  <span style="height: 88%"></span>
+                  <span style="height: 76%"></span>
+                  <span style="height: 94%"></span>
+                  <span style="height: 100%"></span>
+                </div>
+              </div>
+              <div class="hero-card__rows">
+                <div class="hero-card__row">
+                  <span class="hero-card__key">Current</span>
+                  <span class="hero-card__val">Confluent · Tableflow</span>
+                </div>
+                <div class="hero-card__row">
+                  <span class="hero-card__key">Focus</span>
+                  <span class="hero-card__val">Storage &amp; Distributed Systems</span>
+                </div>
+                <div class="hero-card__row">
+                  <span class="hero-card__key">Stack</span>
+                  <span class="hero-card__val hero-card__val--accent">Java · Go · Python · K8s</span>
+                </div>
+                <div class="hero-card__row">
+                  <span class="hero-card__key">Location</span>
+                  <span class="hero-card__val">Chicago, IL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stage__float hero-stage__float--bottom">
+              <span><strong>500TB+</strong> / day · 90+ regions</span>
+            </div>
+          </aside>
         </div>
-        <div class="home-hero__cta">
-          <a href="./#work" class="btn btn--bg btn--theme">What I Do</a>
-          <a href="./#projects" class="btn btn--bg btn--theme-inv">Projects</a>
-        </div>
-      </div>
-      <div class="home-hero__socials">
-        <div class="home-hero__social">
-          <a href="https://www.linkedin.com/in/sarthak-singh7/" class="home-hero__social-icon-link" target="_blank">
-            <img
-              src="./assets/png/linkedin-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a href="https://github.com/sarthaksin1857" class="home-hero__social-icon-link" target="_blank">
-            <img
-              src="./assets/png/github-ico.png"
-              alt="icon"
-              class="home-hero__social-icon"
-            />
-          </a>
-        </div>
-      </div>
-      <div class="home-hero__mouse-scroll-cont">
-        <div class="mouse"></div>
       </div>
     </section>
+
     <section id="work" class="work sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med reveal">
-          <span class="heading-sec__main">Impact</span>
-          <span class="heading-sec__sub">
-            The majority of my experience is in distributed data infrastructure.
-            At Confluent I build Tableflow, and here is the mark it has made.
-          </span>
-        </h2>
+        <div class="section-head reveal">
+          <span class="section-head__index">01 // Work</span>
+          <h2 class="section-head__title">Building Tableflow</h2>
+          <p class="section-head__sub">
+            Core storage, compaction, and cloud execution at Confluent.
+          </p>
+        </div>
 
         <p class="work__lead reveal">
-          <strong>Tableflow</strong> makes streaming data instantly queryable. A
-          single <span class="work__hl">Apache Kafka</span> topic is continuously
-          materialized into <span class="work__hl">Apache Iceberg</span> and
-          <span class="work__hl">Delta Lake</span> at the same time, handling
-          schema evolution, compaction, and exactly-once delivery so operational
-          data lands in the analytical world with zero pipelines to maintain.
+          <strong>Tableflow</strong> continuously materializes
+          <span class="work__hl">Apache Kafka</span> topics into query-ready
+          <span class="work__hl">Apache Iceberg</span> and
+          <span class="work__hl">Delta Lake</span> tables, handling schema evolution,
+          upserts, compaction, and metadata lifecycle with zero user-managed pipelines.
         </p>
 
         <!-- Animated pipeline: one Kafka topic -> Tableflow -> Iceberg + Delta -->
         <div class="pipeline reveal" aria-hidden="true">
           <div class="pipeline__node pipeline__node--kafka">
             <div class="pipeline__badge">
-              <svg class="pipeline__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <line x1="10" y1="6" x2="10" y2="26" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
-                <line x1="10" y1="16" x2="21" y2="7.5" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
-                <line x1="10" y1="16" x2="21" y2="24.5" stroke="#E7EDF5" stroke-width="2.3" stroke-linecap="round"/>
-                <circle cx="10" cy="16" r="2.9" fill="#E7EDF5"/>
-                <circle cx="21.5" cy="7" r="3.1" fill="#E7EDF5"/>
-                <circle cx="21.5" cy="25" r="3.1" fill="#E7EDF5"/>
+              <svg class="pipeline__logo pipeline__logo--kafka" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="10.5" y1="8.6" x2="10.5" y2="12.8" stroke="#f4f4f5" stroke-width="2.2"/>
+                <line x1="10.5" y1="19.2" x2="10.5" y2="23.4" stroke="#f4f4f5" stroke-width="2.2"/>
+                <line x1="13.31" y1="14.47" x2="19.22" y2="11.25" stroke="#f4f4f5" stroke-width="2.2"/>
+                <line x1="13.31" y1="17.53" x2="19.22" y2="20.75" stroke="#f4f4f5" stroke-width="2.2"/>
+                <circle cx="10.5" cy="6" r="2.6" stroke="#f4f4f5" stroke-width="2.2"/>
+                <circle cx="10.5" cy="16" r="3.2" stroke="#f4f4f5" stroke-width="2.2"/>
+                <circle cx="10.5" cy="26" r="2.6" stroke="#f4f4f5" stroke-width="2.2"/>
+                <circle cx="21.5" cy="10" r="2.6" stroke="#f4f4f5" stroke-width="2.2"/>
+                <circle cx="21.5" cy="22" r="2.6" stroke="#f4f4f5" stroke-width="2.2"/>
               </svg>
             </div>
             <span class="pipeline__label">Apache Kafka</span>
@@ -198,7 +263,6 @@
             <span class="pipeline__sub">Continuous sync</span>
           </div>
 
-          <!-- fork: Tableflow materializes to two formats at once -->
           <div class="pipeline__fork"></div>
 
           <div class="pipeline__outputs">
@@ -239,134 +303,281 @@
           </div>
         </div>
 
-        <div class="work__grid work__grid--stats">
-          <div class="stat reveal">
-            <div class="stat__num">
-              <span class="stat__value" data-count="500">500</span
-              ><span class="stat__unit">TB+</span>
-            </div>
-            <div class="stat__label">Ingested per day</div>
-            <p class="stat__desc">
-              Kafka streams continuously materialized into open tables at massive
-              scale.
-            </p>
+        <!-- Telemetry / Scale Strip -->
+        <div class="metrics-strip reveal">
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="500">500</span>TB+</div>
+            <div class="metrics-strip__label">Ingested daily</div>
+            <p class="metrics-strip__sub">Kafka topics continuously materialized at scale.</p>
           </div>
-
-          <div class="stat reveal">
-            <div class="stat__num">
-              <span class="stat__prefix">~</span
-              ><span class="stat__value" data-count="1">1</span
-              ><span class="stat__unit">min</span>
-            </div>
-            <div class="stat__label">Data freshness</div>
-            <p class="stat__desc">
-              Writes land query-ready in Iceberg and Delta in as little as a
-              minute.
-            </p>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="30">30</span>s</div>
+            <div class="metrics-strip__label">Data freshness</div>
+            <p class="metrics-strip__sub">Streams land query-ready in Iceberg and Delta.</p>
           </div>
-
-          <div class="stat reveal">
-            <div class="stat__num stat__num--text">GA</div>
-            <div class="stat__label">Pre-production to general availability</div>
-            <p class="stat__desc">
-              Drove Tableflow from early development to GA as a core Confluent
-              product.
-            </p>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num">1M+</div>
+            <div class="metrics-strip__label">Upsert records / sec</div>
+            <p class="metrics-strip__sub">Sharded commits across a 100B-key dataset.</p>
           </div>
-
-          <div class="stat reveal">
-            <div class="stat__num stat__num--text">Platform</div>
-            <div class="stat__label">Confluent's unified storage layer</div>
-            <p class="stat__desc">
-              Other products, such as Flink snapshot queries, build directly on
-              Tableflow's materialized tables.
-            </p>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="90">90</span>+</div>
+            <div class="metrics-strip__label">Cloud regions</div>
+            <p class="metrics-strip__sub">Multi-cloud footprint across AWS, GCP, and Azure.</p>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 5rem;" class="reveal">
+        <!-- What I Build Inside Tableflow -->
+        <div class="work__subheading reveal">
+          <span class="work__subheading-eyebrow">What I Build</span>
+          <h3 class="work__subheading-title">Core Systems I've Owned &amp; Shipped</h3>
+        </div>
+
+        <div class="pillars">
+          <article class="pillars__card spotlight-card reveal" style="--reveal-delay: 0ms">
+            <div class="pillars__head">
+              <div class="pillars__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <span class="pillars__tag">01 / Storage &amp; Upserts</span>
+            </div>
+            <h4 class="pillars__title">Sharded Upsert Engine</h4>
+            <p class="pillars__desc">
+              Replaced a single-index bottleneck with parallel index sharding, scaling
+              upserts to <strong>1M+ records/sec</strong> across <strong>100B keys</strong>.
+              Added partition-at-a-time commits and JFR-guided B-tree fixes to cut write
+              amplification and GC pressure.
+            </p>
+            <div class="pillars__stack">
+              <span class="pillars__chip">Java</span>
+              <span class="pillars__chip">Apache Kafka</span>
+              <span class="pillars__chip">JFR / JMC</span>
+            </div>
+          </article>
+
+          <article class="pillars__card spotlight-card reveal" style="--reveal-delay: 90ms">
+            <div class="pillars__head">
+              <div class="pillars__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="pillars__tag">02 / Table Layout</span>
+            </div>
+            <h4 class="pillars__title">Custom Clustering &amp; Compaction</h4>
+            <p class="pillars__desc">
+              Leading the architecture and implementation of custom
+              <strong>Iceberg and Delta clustering</strong>. Building greedy compaction for
+              multi-column and stream-ordered layouts to slash read amplification and speed
+              up query pruning.
+            </p>
+            <div class="pillars__stack">
+              <span class="pillars__chip">Apache Iceberg</span>
+              <span class="pillars__chip">Delta Lake</span>
+              <span class="pillars__chip">Parquet</span>
+            </div>
+          </article>
+
+          <article class="pillars__card spotlight-card reveal" style="--reveal-delay: 160ms">
+            <div class="pillars__head">
+              <div class="pillars__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="12" cy="18" r="3"></circle>
+                  <path d="M8.6 7.5 10.6 15.2M15.4 7.5l-2 7.7M9 6h6"></path>
+                </svg>
+              </div>
+              <span class="pillars__tag">03 / Distributed Coordination</span>
+            </div>
+            <h4 class="pillars__title">Distributed GC &amp; Consistency</h4>
+            <p class="pillars__desc">
+              Built a multi-phase distributed GC executing <strong>20k+ daily cleanups</strong>
+              across 5+ heterogeneous stores with strict dependency ordering. Added
+              read-your-own-writes consistency and leader-coordinated backoff for
+              multi-tenant isolation.
+            </p>
+            <div class="pillars__stack">
+              <span class="pillars__chip">Distributed GC</span>
+              <span class="pillars__chip">Multi-Tenancy</span>
+              <span class="pillars__chip">Java</span>
+            </div>
+          </article>
+
+          <article class="pillars__card spotlight-card reveal" style="--reveal-delay: 230ms">
+            <div class="pillars__head">
+              <div class="pillars__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
+                  <path d="m2 17 10 5 10-5"></path>
+                  <path d="m2 12 10 5 10-5"></path>
+                </svg>
+              </div>
+              <span class="pillars__tag">04 / Cloud &amp; Scheduling</span>
+            </div>
+            <h4 class="pillars__title">K8s Scheduling &amp; Cloud Efficiency</h4>
+            <p class="pillars__desc">
+              Engineered CPU- and disk-aware Kubernetes scheduling that raised
+              <strong>CPU utilization 4x</strong> with zero OOMs. Cut annual cloud spend by
+              <strong>$1.6M+ (33%)</strong> using KEDA custom-metric autoscaling without
+              losing throughput.
+            </p>
+            <div class="pillars__stack">
+              <span class="pillars__chip">Kubernetes</span>
+              <span class="pillars__chip">KEDA</span>
+              <span class="pillars__chip">AWS &amp; GCP</span>
+              <span class="pillars__chip">Go</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Progression & Open Source Band -->
+        <div class="work-meta reveal">
+          <div>
+            <div class="work-meta__label">Confluent Progression · Chicago, IL</div>
+            <div class="work-meta__timeline">
+              <span><strong>SWE Intern</strong><span class="work-meta__date">2023</span></span>
+              <span class="work-meta__arrow">→</span>
+              <span><strong>Software Engineer</strong><span class="work-meta__date">2024–2026</span></span>
+              <span class="work-meta__arrow">→</span>
+              <span><strong>Senior SWE</strong><span class="work-meta__date">2026–Present</span></span>
+            </div>
+          </div>
+
+          <div class="work-meta__oss">
+            <div class="work-meta__label">Open Source Contributions</div>
+            <div class="work-meta__oss-list">
+              <span class="work-meta__oss-pill"><strong>Apache Iceberg</strong> ADLS auth</span>
+              <span class="work-meta__oss-pill"><strong>Apache Avro</strong> array deser fix</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work__actions reveal">
+          <a href="./tableflow.html" class="btn btn--med btn--theme">
+            Read the Tableflow Deep Dive →
+          </a>
           <a
             href="https://www.confluent.io/product/tableflow/"
             target="_blank"
             rel="noreferrer"
-            class="btn btn--med btn--theme"
-            >Explore Tableflow</a
+            class="btn btn--med btn--theme-inv"
           >
+            Confluent Tableflow ↗
+          </a>
         </div>
       </div>
     </section>
+
     <section id="about" class="about sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med reveal">
-          <span class="heading-sec__main">About Me</span>
-          <span class="heading-sec__sub">
-          As a former computer engineering student passionate about computer science and business, I am interested in backend programming
-          and technical management. My main points of focus within software engineering are Distributed Systems and Artificial Intelligence (AI) infrastructure. 
+        <div class="section-head reveal">
+          <span class="section-head__index">02 // About</span>
+          <h2 class="section-head__title">Background &amp; Toolkit</h2>
+          <p class="section-head__sub">
+            Distributed systems engineer focused on storage engines, streaming
+            infrastructure, and AI systems.
+          </p>
+        </div>
 
-          Currently, I am a Software Engineer II at Confluent where I work on the Tableflow team. 
-          </span>
-        </h2>
         <div class="about__content">
           <div class="about__content-main reveal">
-            <h3 class="about__content-title">Get to know me!</h3>
+            <h3 class="about__content-title">Background</h3>
             <div class="about__content-details">
               <p class="about__content-details-para">
-                Hey! My name is <strong>Sarthak Singh</strong> and I'm a
-                <strong>backend &amp; distributed systems engineer</strong> based
-                in Chicago, Illinois. I've shipped a range of backend, full-stack,
-                and AI-infrastructure projects, and authored a
-                <strong>distributed systems</strong> research paper.
+                I'm <strong>Sarthak Singh</strong>, a
+                <strong>Senior Software Engineer at Confluent</strong> based in
+                Chicago. I joined the Tableflow team pre-production and helped take
+                it to General Availability, working on storage engines, table layout
+                optimization, and multi-tenant cloud execution.
               </p>
               <p class="about__content-details-para">
-                I graduated from the University of Illinois Urbana-Champaign with a
-                degree in Computer Engineering in May 2024. Today I'm a
-                <strong>Senior Software Engineer at Confluent</strong>, building
-                Tableflow on the streaming data infrastructure team.
+                Before joining full-time, I interned on Kafka's replication layer at
+                Confluent and graduated from the
+                <strong>University of Illinois Urbana-Champaign</strong> in May 2024
+                with a B.S. in Computer Engineering and a minor in the Hoeft
+                Technology &amp; Management program. Outside of work, I build
+                open-source diagnostics for Iceberg tables and distributed LLM
+                inference systems.
               </p>
               <a href="./#contact" class="btn btn--med btn--theme">Get in touch</a>
             </div>
           </div>
           <div class="about__content-skills reveal">
-            <h3 class="about__content-title">My Skills</h3>
-            <div class="skills">
-              <div class="skills__skill">Apache Kafka</div>
-              <div class="skills__skill">Apache Iceberg</div>
-              <div class="skills__skill">Distributed Systems</div>
-              <div class="skills__skill">Kubernetes</div>
-              <div class="skills__skill">gRPC</div>
-              <div class="skills__skill">Apache Flink</div>
-              <div class="skills__skill">Docker</div>
-              <div class="skills__skill">PyTorch</div>
-              <div class="skills__skill">LLM Inference</div>
-              <div class="skills__skill">OpenTelemetry</div>
-              <div class="skills__skill">FastAPI</div>
-              <div class="skills__skill">Protocol Buffers (Protobuf)</div>
-              <div class="skills__skill">JFR/JMC</div>
-              <div class="skills__skill">Apache Avro</div>
-              <div class="skills__skill">Parquet</div>
+            <h3 class="about__content-title">Technical Toolkit</h3>
+
+            <div class="about__skill-group">
+              <div class="about__skill-label">Languages</div>
+              <div class="skills">
+                <div class="skills__skill skills__skill--mono">Java</div>
+                <div class="skills__skill skills__skill--mono">Go</div>
+                <div class="skills__skill skills__skill--mono">Python</div>
+              </div>
             </div>
-            <h3 class="about__content-title" style="margin-top: 3rem;">My Languages</h3>
-            <div class="skills">
-              <div class="skills__skill">Java</div>
-              <div class="skills__skill">Golang</div>
-              <div class="skills__skill">Python</div>
+
+            <div class="about__skill-group">
+              <div class="about__skill-label">Distributed Systems &amp; Data</div>
+              <div class="skills">
+                <div class="skills__skill">Apache Kafka</div>
+                <div class="skills__skill">Apache Iceberg</div>
+                <div class="skills__skill">Delta Lake</div>
+                <div class="skills__skill">Apache Avro</div>
+                <div class="skills__skill">Apache Flink</div>
+                <div class="skills__skill">Parquet</div>
+                <div class="skills__skill">gRPC</div>
+              </div>
+            </div>
+
+            <div class="about__skill-group">
+              <div class="about__skill-label">Cloud &amp; Infrastructure</div>
+              <div class="skills">
+                <div class="skills__skill">Kubernetes</div>
+                <div class="skills__skill">AWS</div>
+                <div class="skills__skill">GCP</div>
+                <div class="skills__skill">Docker</div>
+                <div class="skills__skill">Terraform</div>
+                <div class="skills__skill">Jenkins</div>
+                <div class="skills__skill">Snowflake</div>
+                <div class="skills__skill">Databricks</div>
+              </div>
+            </div>
+
+            <div class="about__skill-group">
+              <div class="about__skill-label">Observability &amp; AI Infra</div>
+              <div class="skills">
+                <div class="skills__skill">JFR / JMC</div>
+                <div class="skills__skill">Pyroscope</div>
+                <div class="skills__skill">OpenTelemetry</div>
+                <div class="skills__skill">Prometheus &amp; Grafana</div>
+                <div class="skills__skill">Datadog</div>
+                <div class="skills__skill">PyTorch</div>
+              </div>
             </div>
           </div>
-          
         </div>
       </div>
     </section>
+
     <section id="projects" class="projects sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg reveal">
-          <span class="heading-sec__main">Projects</span>
-          <span class="heading-sec__sub">
-            A selection of systems I've built, focused on real-world use cases
-            and designed to stand the test of time.
-          </span>
-        </h2>
+        <div class="section-head reveal">
+          <span class="section-head__index">03 // Projects</span>
+          <h2 class="section-head__title">Projects</h2>
+          <p class="section-head__sub">
+            Systems I've built outside of work, focused on lakehouse internals,
+            distributed stream processing, and LLM inference.
+          </p>
+        </div>
+
         <div class="projects__content">
-          <div class="projects__row reveal">
+          <div class="projects__row spotlight-card reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/InferStream.png"
@@ -378,17 +589,20 @@
             <div class="projects__row-content">
               <h3 class="projects__row-content-title">InferStream</h3>
               <p class="projects__row-content-desc">
-                A custom-built distributed LLM inference engine optimized for consumer hardware. Features a highly efficient Continuous Batching engine, perfectly bounded pre-allocated Static KV Caching, and gRPC-based worker orchestration to maximize inference throughput (toks/sec).
+                A distributed LLM inference engine optimized for consumer hardware.
+                Features a custom Continuous Batching engine, pre-allocated Static KV
+                Caching to eliminate memory fragmentation, and gRPC worker
+                orchestration with OpenTelemetry instrumentation.
               </p>
               <a
                 href="./project-7.html"
-                class="btn btn--med btn--theme dynamicBgClr"
-                target="_blank"
-                >Learn More</a
+                class="btn btn--med btn--theme-inv"
+                >View Case Study →</a
               >
             </div>
           </div>
-          <div class="projects__row reveal">
+
+          <div class="projects__row spotlight-card reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/Overview.png"
@@ -400,21 +614,24 @@
             <div class="projects__row-content">
               <h3 class="projects__row-content-title">IcebergDoctor</h3>
               <p class="projects__row-content-desc">
-                A diagnostic and optimization tool for Apache Iceberg tables. It visualizes hierarchical table metadata, measures read amplification, detects tiny file fragmentation, and calculates delete file overhead to boost query planning and execution.
+                A JFR-inspired forensics and optimization tool for Apache Iceberg
+                tables. Visualizes hierarchical table metadata, computes a Read
+                Amplification Index (RAI), detects tiny-file fragmentation, and flags
+                delete-file overhead to accelerate query planning.
               </p>
               <a
                 href="./project-6.html"
-                class="btn btn--med btn--theme dynamicBgClr"
-                target="_blank"
-                >Learn More</a
+                class="btn btn--med btn--theme-inv"
+                >View Case Study →</a
               >
             </div>
           </div>
-          <div class="projects__row reveal">
+
+          <div class="projects__row spotlight-card reveal">
             <div class="projects__row-img-cont">
               <img
                 src="./assets/png/ConfluxDesign.png"
-                alt="Software Screenshot"
+                alt="Conflux Architecture Diagram"
                 class="projects__row-img"
                 loading="lazy"
               />
@@ -422,115 +639,89 @@
             <div class="projects__row-content">
               <h3 class="projects__row-content-title">Conflux</h3>
               <p class="projects__row-content-desc">
-                Distributed stream processing engines like Apache Flink leverage parallelism to process streams of data incredibly quickly.
-                The issue with paralleism, it messes up the ordering. The order in which stream are sent into flink are not how they leave. 
-                Conflux is a system which allows you to leverage Flink while maintaining order and beats existing solutions by a factor of 
-                <strong>40%</strong>. 
+                Distributed stream processors like Apache Flink rely on parallelism
+                for throughput, which breaks event ordering across partitions. Conflux
+                preserves end-to-end stream order in Flink while outperforming
+                existing ordering solutions by <strong>40%</strong>.
               </p>
               <a
                 href="./project-1.html"
-                class="btn btn--med btn--theme dynamicBgClr"
-                target="_blank"
-                >Learn More</a
+                class="btn btn--med btn--theme-inv"
+                >View Case Study →</a
               >
             </div>
-          </div>
-          <div class="projects__row reveal">
-            <div class="projects__row-img-cont">
-              <img
-                src="./assets/png/CreditCardPayoff.png"
-                alt="Software Screenshot"
-                class="projects__row-img"
-                loading="lazy"
-              />
-            </div>
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">Credit Card Monthly Payment Calculator</h3>
-              <p class="projects__row-content-desc">
-                Many people do not understand credit cards and how to properly pay them off. Many simply
-                make the minumum payment with no understand of the interest being accrued. This tool 
-                not only allows you to build a payment plan but allows to compare plans and learn more about
-                that credit card
-              </p>
-              <a
-                href="./project-2.html"
-                class="btn btn--med btn--theme dynamicBgClr"
-                target="_blank"
-                >Learn More</a
-              >
-            </div>
-          </div>
-          <div class="projects__row reveal">
-            <div class="projects__row-img-cont">
-              <img
-                src="./assets/png/HandGestureDetection.png"
-                alt="Software Screenshot"
-                class="projects__row-img"
-                loading="lazy"
-              />
-            </div>
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">Hand Gesure Controlled Audio Effects Processor</h3>
-              <p class="projects__row-content-desc">
-                Current audio board are used often for live performances but the issue with a physical board 
-                is that the performing artist needs to stay in one area. This project build a audio processing engine
-                but instead of buttons, its controlled with hand gestures using machine learning. 
-              </p>
-              <a
-                href="./project-3.html"
-                class="btn btn--med btn--theme dynamicBgClr"
-                target="_blank"
-                >Learn More</a
-              >
-            </div>
-          </div>
-        <div class="projects__row reveal">
-          <div class="projects__row-img-cont">
-            <img src="./assets/png/TechSocial.png" alt="Software Screenshot" class="projects__row-img"
-              loading="lazy" />
-          </div>
-          <div class="projects__row-content">
-            <h3 class="projects__row-content-title">Tech Social</h3>
-            <p class="projects__row-content-desc">
-              This was a full stack project inspired by the stock market bar "the drink exchange" where the price of 
-              drinks is controlled by supply and demand. This is a app that anyone can host at their own house 
-              and mimic this bar for them and their friends
-            </p>
-            <a href="./project-4.html" class="btn btn--med btn--theme dynamicBgClr" target="_blank">Learn More</a>
           </div>
         </div>
-        <div class="projects__row reveal">
-          <div class="projects__row-img-cont">
-            <img src="./assets/png/us_map1.png" alt="Software Screenshot" class="projects__row-img"
-              loading="lazy" />
-          </div>
-          <div class="projects__row-content">
-            <h3 class="projects__row-content-title">Tourist Road Trip Planner</h3>
-            <p class="projects__row-content-desc">
-              Ever wanted to go on a road trip but didnt quite know where to go and where to stop? This tool
-              allows you to input a start and end state and it creates a route which is not just quick, but it stops
-              in as many US landmarks as it can. 
-            </p>
-            <a href="./project-5.html" class="btn btn--med btn--theme dynamicBgClr" target="_blank">Learn More</a>
-          </div>
+
+        <div class="projects__earlier-heading reveal">
+          <span>Earlier Projects</span>
         </div>
+
+        <div class="projects__earlier-grid">
+          <article class="project-mini spotlight-card reveal">
+            <div>
+              <h3 class="project-mini__title">Hand Gesture Audio Effects Processor</h3>
+              <p class="project-mini__desc">
+                Real-time audio effects engine controlled by live ML hand-gesture
+                recognition, letting performers modulate sound without being tethered
+                to a physical board.
+              </p>
+            </div>
+            <a href="./project-3.html" class="project-mini__link">View case study →</a>
+          </article>
+
+          <article class="project-mini spotlight-card reveal">
+            <div>
+              <h3 class="project-mini__title">Credit Card Payoff Planner</h3>
+              <p class="project-mini__desc">
+                Interactive tool for modeling credit card interest accrual, building
+                custom payoff schedules, and comparing repayment strategies side by
+                side.
+              </p>
+            </div>
+            <a href="./project-2.html" class="project-mini__link">View case study →</a>
+          </article>
+
+          <article class="project-mini spotlight-card reveal">
+            <div>
+              <h3 class="project-mini__title">Tech Social</h3>
+              <p class="project-mini__desc">
+                Full-stack supply-and-demand pricing app inspired by stock-market
+                bars, designed so anyone can host dynamic live drink pricing at home.
+              </p>
+            </div>
+            <a href="./project-4.html" class="project-mini__link">View case study →</a>
+          </article>
+
+          <article class="project-mini spotlight-card reveal">
+            <div>
+              <h3 class="project-mini__title">Tourist Road Trip Planner</h3>
+              <p class="project-mini__desc">
+                Graph-based route planner that takes a start and destination state and
+                computes an efficient road trip maximizing stops at U.S. landmarks.
+              </p>
+            </div>
+            <a href="./project-5.html" class="project-mini__link">View case study →</a>
+          </article>
         </div>
       </div>
     </section>
+
     <section id="contact" class="contact sec-pad">
       <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med reveal">
-          <span class="heading-sec__main">Get In Touch</span>
-          <span class="heading-sec__sub">
-            Interested in my work, have a distributed-systems problem to chat
-            about, or just want to say hi? I'd love to hear from you.
-          </span>
-        </h2>
-        <div style="text-align: center;" class="reveal">
-          <a class="contact__email" href="mailto:singhsarthak09@gmail.com"
-            >singhsarthak09@gmail.com</a
-          >
-          <div style="margin-top: 3.5rem;">
+        <div class="contact__box reveal">
+          <div>
+            <span class="section-head__index">04 // Contact</span>
+            <h2 class="section-head__title">Get in Touch</h2>
+            <p class="section-head__sub">
+              Interested in my work, have a distributed-systems problem to chat
+              about, or just want to say hi?
+            </p>
+            <a class="contact__email" href="mailto:singhsarthak09@gmail.com"
+              >singhsarthak09@gmail.com</a
+            >
+          </div>
+          <div class="contact__actions">
             <a
               href="mailto:singhsarthak09@gmail.com"
               class="btn btn--med btn--theme"
@@ -541,52 +732,53 @@
               target="_blank"
               rel="noreferrer"
               class="btn btn--med btn--theme-inv"
-              style="margin-left: 1.2rem;"
-              >LinkedIn</a
+              >LinkedIn ↗</a
             >
           </div>
         </div>
       </div>
     </section>
+
     <footer class="main-footer">
       <div class="main-container">
         <div class="main-footer__upper">
           <div class="main-footer__row main-footer__row-1">
-            <h2 class="heading heading-sm main-footer__heading-sm">
-              <span>Social</span>
-            </h2>
             <div class="main-footer__social-cont">
-              <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/sarthak-singh7/">
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href="https://www.linkedin.com/in/sarthak-singh7/"
+              >
                 <img
                   class="main-footer__icon"
                   src="./assets/png/linkedin-ico.png"
-                  alt="icon"
+                  alt="LinkedIn"
                 />
               </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/SarthakSingh1">
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href="https://github.com/sarthaksin1857"
+              >
                 <img
                   class="main-footer__icon"
                   src="./assets/png/github-ico.png"
-                  alt="icon"
+                  alt="GitHub"
                 />
               </a>
             </div>
           </div>
           <div class="main-footer__row main-footer__row-2">
-            <h4 class="heading heading-sm text-lt">Sarthak Singh</h4>
+            <h4 class="heading heading-sm">Sarthak Singh</h4>
           </div>
         </div>
 
         <div class="main-footer__lower">
-          &copy; 2026 Sarthak Singh. Built on the
-          <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
-            >Dopefolio</a
-          >
-          template.
+          &copy; 2026 Sarthak Singh.
         </div>
       </div>
     </footer>
 
-    <script src="./index.js"></script>
+    <script src="./index.js?v=5"></script>
   </body>
 </html>

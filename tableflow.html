@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Building Confluent Tableflow · Sarthak Singh</title>
+    <meta
+      name="description"
+      content="Engineering deep dive into Sarthak Singh's work on Confluent Tableflow: sharded upserts, custom Iceberg and Delta clustering, schematization, distributed GC, and cloud scale."
+    />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css?v=5" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="header">
+      <div class="header__content">
+        <div class="header__logo-container">
+          <div class="header__logo-img-cont">
+            <img
+              src="https://github.com/sarthaksin1857.png"
+              onerror="this.onerror=null;this.src='./assets/png/sarthak-singh.png';"
+              alt="Sarthak Singh"
+              class="header__logo-img"
+            />
+          </div>
+          <span class="header__logo-sub">Sarthak Singh</span>
+        </div>
+        <div class="header__main">
+          <ul class="header__links">
+            <li class="header__link-wrapper">
+              <a href="./index.html#work" class="header__link header__link--active">Work</a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#about" class="header__link">About</a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#projects" class="header__link">Projects</a>
+            </li>
+            <li class="header__link-wrapper">
+              <a href="./index.html#contact" class="header__link">Contact</a>
+            </li>
+          </ul>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <div class="header__main-ham-menu-cont">
+            <img
+              src="./assets/svg/ham-menu.svg"
+              alt="hamburger menu"
+              class="header__main-ham-menu"
+            />
+            <img
+              src="./assets/svg/ham-menu-close.svg"
+              alt="hamburger menu close"
+              class="header__main-ham-menu-close d-none"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="header__sm-menu">
+        <div class="header__sm-menu-content">
+          <ul class="header__sm-menu-links">
+            <li class="header__sm-menu-link">
+              <a href="./index.html#work">Work</a>
+            </li>
+            <li class="header__sm-menu-link">
+              <a href="./index.html#about">About</a>
+            </li>
+            <li class="header__sm-menu-link">
+              <a href="./index.html#projects">Projects</a>
+            </li>
+            <li class="header__sm-menu-link">
+              <a href="./index.html#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="deepdive-hero">
+      <div class="main-container">
+        <div class="deepdive-hero__grid">
+          <div>
+            <span class="home-hero__eyebrow">
+              <span class="dot"></span> Engineering Deep Dive · Confluent Tableflow
+            </span>
+            <h1 class="heading-primary">
+              Engineering <span class="gradient-text">Tableflow</span>
+            </h1>
+            <div class="project-cs-hero__info">
+              <p class="text-primary">
+                How Tableflow materializes Apache Kafka topics into Iceberg and Delta Lake
+                across 3 clouds and 90+ regions, and the core systems I've built inside it.
+              </p>
+            </div>
+            <div class="project-cs-hero__cta">
+              <a href="./index.html#work" class="btn btn--med btn--theme-inv">← Back to Portfolio</a>
+              <a
+                href="https://www.confluent.io/product/tableflow/"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn--med btn--theme"
+                >Confluent Tableflow ↗</a
+              >
+            </div>
+          </div>
+
+          <aside class="deepdive-toc" data-parallax aria-label="Architecture chapters">
+            <div class="deepdive-toc__bar">
+              <span>architecture.index</span>
+              <span class="hero-card__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <div class="deepdive-toc__list">
+              <a href="#context" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">00</span>Why Tableflow Exists</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+              <a href="#upserts" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">01</span>Sharded Upsert Engine</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+              <a href="#clustering" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">02</span>Custom Table Clustering</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+              <a href="#coordination" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">03</span>Schematization &amp; Distributed GC</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+              <a href="#efficiency" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">04</span>Scheduling, Cost &amp; Resilience</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+              <a href="#foundations" class="deepdive-toc__item">
+                <span><span class="deepdive-toc__num">05</span>Kafka Internals &amp; Open Source</span>
+                <span class="deepdive-toc__arrow">↓</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="deepdive-body">
+      <div class="main-container">
+        <div class="metrics-strip deepdive__metrics reveal">
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="500">500</span>TB+</div>
+            <div class="metrics-strip__label">Ingested daily</div>
+            <p class="metrics-strip__sub">Kafka topics materialized at scale.</p>
+          </div>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="30">30</span>s</div>
+            <div class="metrics-strip__label">Data freshness</div>
+            <p class="metrics-strip__sub">Query-ready in Iceberg &amp; Delta.</p>
+          </div>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num">1M+</div>
+            <div class="metrics-strip__label">Upsert records / sec</div>
+            <p class="metrics-strip__sub">100B unique keys, 1.7x scaling.</p>
+          </div>
+          <div class="metrics-strip__item">
+            <div class="metrics-strip__num"><span data-count="90">90</span>+</div>
+            <div class="metrics-strip__label">Cloud regions</div>
+            <p class="metrics-strip__sub">Running across AWS, GCP, and Azure.</p>
+          </div>
+        </div>
+
+        <div class="deepdive-layout">
+          <nav class="deepdive-nav" aria-label="Chapter navigation">
+            <div class="deepdive-nav__label">Chapters</div>
+            <a href="#context" class="deepdive-nav__link deepdive-nav__link--active"><span>00</span>Context</a>
+            <a href="#upserts" class="deepdive-nav__link"><span>01</span>Upserts &amp; Storage</a>
+            <a href="#clustering" class="deepdive-nav__link"><span>02</span>Custom Clustering</a>
+            <a href="#coordination" class="deepdive-nav__link"><span>03</span>Schema &amp; GC</a>
+            <a href="#efficiency" class="deepdive-nav__link"><span>04</span>Cloud &amp; Reliability</a>
+            <a href="#foundations" class="deepdive-nav__link"><span>05</span>Kafka &amp; OSS</a>
+          </nav>
+
+          <div class="deepdive-chapters">
+            <article id="context" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12h16M14 6l6 6-6 6"></path>
+                  </svg>
+                </div>
+                <span class="pillars__tag">00 / Context</span>
+              </div>
+              <h2 class="deepdive-card__title">Why Tableflow Exists</h2>
+              <p class="deepdive-card__para">
+                Operational events live in <strong>Apache Kafka</strong> while analytics run
+                on <strong>Apache Iceberg</strong> and <strong>Delta Lake</strong>. Tableflow
+                replaces custom ETL connectors, schema-drift plumbing, and manual compaction
+                jobs with a single managed storage engine. I joined pre-production and helped
+                drive core development to General Availability, where it now materializes
+                <strong>500TB+ daily</strong> and serves as Confluent's unified storage layer.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>Pre-prod → GA</strong> core launch</span>
+                <span class="deepdive-card__stat"><strong>3 clouds</strong> AWS, GCP, Azure</span>
+              </div>
+            </article>
+
+            <article id="upserts" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                  </svg>
+                </div>
+                <span class="pillars__tag">01 / Storage &amp; Upserts</span>
+              </div>
+              <h2 class="deepdive-card__title">Scaling Upserts to 1M+ Records/Sec</h2>
+              <p class="deepdive-card__para">
+                Early upsert materialization hit a single-index commit ceiling as key
+                cardinality grew into the tens of billions. I architected a horizontally
+                scalable commit engine using <strong>parallel index sharding</strong>,
+                achieving <strong>1.7x near-linear scaling</strong> and pushing throughput to
+                <strong>1M+ records/sec across 100B unique keys</strong>.
+              </p>
+              <p class="deepdive-card__para">
+                For fast Kafka backlog catch-up, I designed partition-at-a-time commits to
+                avoid full-index rewrites and used <strong>JFR flame graphs</strong> to isolate
+                write amplification, restructuring B-tree updates to cut GC overhead and CPU
+                compression throttling.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>1M+ rec/s</strong> upsert throughput</span>
+                <span class="deepdive-card__stat"><strong>100B</strong> unique keys</span>
+                <span class="deepdive-card__stat"><strong>1.7x</strong> near-linear scaling</span>
+              </div>
+            </article>
+
+            <article id="clustering" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                </div>
+                <span class="pillars__tag">02 / Table Layout &amp; Compaction</span>
+              </div>
+              <h2 class="deepdive-card__title">Custom Clustering for Iceberg &amp; Delta</h2>
+              <p class="deepdive-card__para">
+                Streaming writes naturally lay out files by arrival time, which hurts
+                analytical query pruning. I lead the architecture, cross-team alignment, and
+                core implementation of <strong>custom Iceberg and Delta clustering</strong>
+                (leading 1 engineer), building greedy compaction engines for multi-column and
+                stream-ordered layouts to slash read amplification.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>Tech lead</strong> (leading 1 engineer)</span>
+                <span class="deepdive-card__stat"><strong>Multi-column</strong> &amp; stream-ordered</span>
+              </div>
+            </article>
+
+            <article id="coordination" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="18" cy="6" r="3"></circle>
+                    <circle cx="12" cy="18" r="3"></circle>
+                    <path d="M8.6 7.5 10.6 15.2M15.4 7.5l-2 7.7M9 6h6"></path>
+                  </svg>
+                </div>
+                <span class="pillars__tag">03 / Data &amp; Control Plane</span>
+              </div>
+              <h2 class="deepdive-card__title">Schematization, Consistency &amp; Distributed GC</h2>
+              <p class="deepdive-card__para">
+                I led the design of the <strong>Kafka-to-Iceberg/Delta schematization
+                engine</strong> so upstream schema evolution propagates without breaking
+                readers or rewriting tables. In the multi-tenant task framework, I added
+                <strong>read-your-own-writes consistency</strong> and
+                <strong>leader-coordinated backoff</strong> to isolate noisy neighbors.
+              </p>
+              <p class="deepdive-card__para">
+                On lifecycle management, I designed a multi-phase <strong>distributed GC
+                service</strong> executing <strong>20k+ daily cleanups</strong> across 5+
+                heterogeneous data and control-plane stores, enforcing strict dependency
+                ordering and throttling to guarantee referential integrity.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>20k+</strong> daily cleanups</span>
+                <span class="deepdive-card__stat"><strong>5+</strong> heterogeneous stores</span>
+                <span class="deepdive-card__stat"><strong>Zero-rewrite</strong> schema evolution</span>
+              </div>
+            </article>
+
+            <article id="efficiency" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
+                    <path d="m2 17 10 5 10-5"></path>
+                    <path d="m2 12 10 5 10-5"></path>
+                  </svg>
+                </div>
+                <span class="pillars__tag">04 / Cloud Efficiency &amp; Reliability</span>
+              </div>
+              <h2 class="deepdive-card__title">Scheduling, Cost &amp; Production Resilience</h2>
+              <p class="deepdive-card__para">
+                I cut annualized cloud spend by <strong>$1.6M+ (33%)</strong> by introducing
+                <strong>KEDA custom-metric HPA</strong> and right-sizing compute and storage
+                profiles without losing throughput. Earlier, I built CPU- and disk-aware
+                Kubernetes scheduling that raised <strong>CPU utilization 4x</strong> and
+                eliminated OOMs under high concurrency, with zero-downtime rollouts at
+                <strong>99.99% availability</strong>.
+              </p>
+              <p class="deepdive-card__para">
+                To harden quality, I built an internal test-container suite unblocking
+                <strong>3+ downstream teams</strong>, deployed Terraform-provisioned soak
+                testing to catch silent data corruption, and led Sev-1/2 incident mitigations
+                using <strong>automated LLM RCA agents</strong> that synthesize cross-service
+                logs and traces to cut MTTR by <strong>30%</strong>.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>$1.6M+</strong> saved/yr (33%)</span>
+                <span class="deepdive-card__stat"><strong>4x</strong> K8s CPU utilization</span>
+                <span class="deepdive-card__stat"><strong>30%</strong> MTTR reduction</span>
+              </div>
+            </article>
+
+            <article id="foundations" class="deepdive-card spotlight-card reveal">
+              <div class="deepdive-card__head">
+                <div class="pillars__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="pillars__tag">05 / Kafka Internals &amp; Open Source</span>
+              </div>
+              <h2 class="deepdive-card__title">Earlier Work &amp; Upstream Fixes</h2>
+              <p class="deepdive-card__para">
+                As a Confluent intern in Summer 2023, I prototyped batching and compression
+                changes in <strong>Kafka's replication protocol</strong>, demonstrating a
+                <strong>32% inter-broker network cost reduction</strong> within target latency
+                and CPU budgets. Upstream, I've contributed <strong>ADLS auth support to Apache
+                Iceberg</strong> and an <strong>array deserialization fix to Apache Avro</strong>.
+              </p>
+              <div class="deepdive-card__highlights">
+                <span class="deepdive-card__stat"><strong>32%</strong> replication network savings</span>
+                <span class="deepdive-card__stat"><strong>Apache Iceberg</strong> ADLS auth</span>
+                <span class="deepdive-card__stat"><strong>Apache Avro</strong> array deser fix</span>
+              </div>
+            </article>
+
+            <div class="deepdive-card reveal">
+              <h3 class="project-details__content-title">Core Stack</h3>
+              <div class="skills">
+                <div class="skills__skill skills__skill--mono">Java</div>
+                <div class="skills__skill skills__skill--mono">Go</div>
+                <div class="skills__skill skills__skill--mono">Python</div>
+                <div class="skills__skill">Apache Kafka</div>
+                <div class="skills__skill">Apache Iceberg</div>
+                <div class="skills__skill">Delta Lake</div>
+                <div class="skills__skill">Apache Avro</div>
+                <div class="skills__skill">Kubernetes &amp; KEDA</div>
+                <div class="skills__skill">AWS / GCP</div>
+                <div class="skills__skill">Terraform</div>
+                <div class="skills__skill">JFR / JMC</div>
+                <div class="skills__skill">Pyroscope</div>
+              </div>
+              <div class="work__actions" style="margin-top: 3.2rem;">
+                <a href="./index.html#work" class="btn btn--med btn--theme"
+                  >← Back to Portfolio</a
+                >
+                <a href="./project-6.html" class="btn btn--med btn--theme-inv"
+                  >IcebergDoctor Project →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="main-container">
+        <div class="main-footer__upper">
+          <div class="main-footer__row main-footer__row-1">
+            <div class="main-footer__social-cont">
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href="https://www.linkedin.com/in/sarthak-singh7/"
+              >
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/linkedin-ico.png"
+                  alt="LinkedIn"
+                />
+              </a>
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href="https://github.com/sarthaksin1857"
+              >
+                <img
+                  class="main-footer__icon"
+                  src="./assets/png/github-ico.png"
+                  alt="GitHub"
+                />
+              </a>
+            </div>
+          </div>
+          <div class="main-footer__row main-footer__row-2">
+            <h4 class="heading heading-sm">Sarthak Singh</h4>
+          </div>
+        </div>
+
+        <div class="main-footer__lower">
+          &copy; 2026 Sarthak Singh.
+        </div>
+      </div>
+    </footer>
+    <script src="./index.js?v=5"></script>
+  </body>
+</html>

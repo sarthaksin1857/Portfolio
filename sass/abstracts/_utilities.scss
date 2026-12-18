@@ -1,16 +1,16 @@
 .heading-primary {
-  font-size: 6rem;
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -1px;
-  text-align: center;
+  font-size: 5.2rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.6px;
+  color: $textPrimary;
 
   @include respond(phone) {
-    font-size: 4.2rem;
+    font-size: 3.8rem;
+    letter-spacing: -1px;
   }
 }
 
-// Gradient text helper
 .gradient-text {
   background: $accentGradient;
   -webkit-background-clip: text;
@@ -19,149 +19,157 @@
   color: transparent;
 }
 
-.heading-sec {
-  &__mb-bg {
-    margin-bottom: 9rem;
-    @include respond(tab-port) {
-      margin-bottom: 6rem;
-    }
+// Left-aligned editorial section header with monospace index
+.section-head {
+  margin-bottom: 4.8rem;
+
+  &__index {
+    display: inline-block;
+    font-family: $fontMono;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: $accentBlue;
+    margin-bottom: 1.2rem;
   }
 
-  &__mb-med {
-    margin-bottom: 7rem;
-    @include respond(tab-port) {
-      margin-bottom: 6rem;
-    }
-  }
-
-  &__main {
-    display: block;
-    font-size: 3.8rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    text-align: center;
-    margin-bottom: 3.5rem;
-    position: relative;
+  &__title {
+    font-size: 3.4rem;
+    font-weight: 700;
+    letter-spacing: -0.9px;
+    line-height: 1.15;
     color: $textPrimary;
 
-    &--lt {
-      color: #fff;
-      &::after {
-        background: #fff !important;
-      }
-    }
-    &::after {
-      content: '';
-      position: absolute;
-      top: calc(100% + 1.5rem);
-      height: 4px;
-      width: 6rem;
-      background: $accentGradient;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: $commonBorderRadius;
-
-      @include respond(phone) {
-        top: calc(100% + 1.2rem);
-      }
+    @include respond(phone) {
+      font-size: 2.8rem;
     }
   }
 
   &__sub {
-    display: block;
-    text-align: center;
-    color: $textSecondary;
-    font-size: 1.9rem;
-    font-weight: 400;
-    max-width: 70rem;
-    margin: auto;
+    margin-top: 1.2rem;
+    max-width: 64rem;
+    font-size: 1.75rem;
     line-height: 1.7;
+    color: $textSecondary;
 
     @include respond(phone) {
-      font-size: 1.7rem;
-    }
-
-    &--lt {
-      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.6rem;
     }
   }
 }
 
+// Legacy heading-sec compatibility for project pages
+.heading-sec {
+  &__mb-bg {
+    margin-bottom: 6rem;
+  }
+  &__mb-med {
+    margin-bottom: 5rem;
+  }
+  &__main {
+    display: block;
+    font-size: 3.4rem;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 1.4rem;
+    color: $textPrimary;
+  }
+  &__sub {
+    display: block;
+    color: $textSecondary;
+    font-size: 1.75rem;
+    font-weight: 400;
+    max-width: 66rem;
+    line-height: 1.7;
+  }
+}
+
 .heading-sm {
-  font-size: 2.2rem;
+  font-size: 1.6rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
 }
 
 .main-container {
-  max-width: 120rem;
+  max-width: 110rem;
   margin: auto;
-  width: 92%;
+  width: 90%;
 }
 
 .btn {
   position: relative;
   color: $textPrimary;
-  letter-spacing: 0.5px;
-  display: inline-block;
-  font-weight: 700;
+  letter-spacing: -0.1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-weight: 600;
   border-radius: $radiusSm;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease;
   border: 1px solid $borderStrong;
-  background: $surface2;
+  background: $surface;
 
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
   }
 
   &--bg {
-    padding: 1.5rem 6rem;
-    font-size: 1.8rem;
+    padding: 1.25rem 2.6rem;
+    font-size: 1.55rem;
   }
   &--med {
-    padding: 1.3rem 3.5rem;
-    font-size: 1.5rem;
+    padding: 1.1rem 2.2rem;
+    font-size: 1.45rem;
   }
 
   &--theme {
-    background: $accentGradient;
-    color: #fff;
-    border: none;
-    box-shadow: 0 10px 30px -10px rgba(75, 139, 255, 0.6);
+    background: $textPrimary;
+    color: var(--btn-theme-text);
+    border-color: $textPrimary;
 
     &:hover {
-      box-shadow: 0 16px 40px -10px rgba(75, 139, 255, 0.75);
+      opacity: 0.9;
+      border-color: $textPrimary;
+      box-shadow: $cardShadow;
     }
   }
   &--theme-inv {
-    color: $accentBlue;
+    color: $textPrimary;
     background: transparent;
-    border: 1px solid rgba(75, 139, 255, 0.5);
-    box-shadow: none;
+    border: 1px solid $borderStrong;
 
     &:hover {
-      background: rgba(75, 139, 255, 0.1);
+      background: $surface2;
+      border-color: var(--accent-border);
     }
   }
 }
 
 .sec-pad {
-  padding: 12rem 0;
+  padding: 9.5rem 0;
   @include respond(tab-port) {
-    padding: 8rem 0;
+    padding: 7rem 0;
   }
 }
 
 .text-primary {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 2.1rem;
-  text-align: center;
-  width: 100%;
-  line-height: 1.6;
+  color: $textSecondary;
+  font-size: 1.85rem;
+  line-height: 1.7;
   font-weight: 400;
 
+  strong {
+    color: $textPrimary;
+    font-weight: 600;
+  }
+
   @include respond(phone) {
-    font-size: 1.9rem;
+    font-size: 1.65rem;
   }
 }
 
@@ -170,18 +178,86 @@
 }
 
 // ============================================================
-//  SCROLL REVEAL
+//  SCROLL PROGRESS BAR
+// ============================================================
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: $accentGradient;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+// ============================================================
+//  CURSOR SPOTLIGHT + 3D TACTILE CARD
+// ============================================================
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--accent-border) 50%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      480px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight),
+      transparent 62%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    &:hover::before,
+    &:hover::after {
+      opacity: 0;
+    }
+  }
+}
+
+// ============================================================
+//  SPRINGY POP-OUT SCROLL REVEAL
 // ============================================================
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(32px) scale(0.965);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 
   &.reveal--visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 

@@ -1,15 +1,15 @@
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 1rem;
 
   &__skill {
-    padding: 0.9rem 1.8rem;
-    font-size: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.4rem;
     background: rgba(75, 139, 255, 0.06);
     border: 1px solid $border;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 500;
     color: $textSecondary;
     transition: border-color 0.25s ease, color 0.25s ease,
       background 0.25s ease, transform 0.25s ease;
@@ -19,6 +19,13 @@
       border-color: rgba(75, 139, 255, 0.5);
       background: rgba(75, 139, 255, 0.12);
       transform: translateY(-2px);
+    }
+
+    &--mono {
+      font-family: $fontMono;
+      font-size: 1.25rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 6px;
     }
   }
 }

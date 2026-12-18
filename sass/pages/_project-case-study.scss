@@ -1,5 +1,4 @@
 .project-cs-hero {
-  color: #fff;
   position: relative;
   overflow: hidden;
   background: $bg;
@@ -9,54 +8,44 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        ellipse 70% 80% at 20% 0%,
-        rgba(75, 139, 255, 0.28),
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse 70% 80% at 90% 100%,
-        rgba(34, 211, 238, 0.22),
-        transparent 60%
-      );
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 75% at 50% 25%,
+      #000 45%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 85% 75% at 50% 25%,
+      #000 45%,
+      transparent 100%
+    );
     pointer-events: none;
-  }
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 34px 34px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 50%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 50%, transparent 100%);
-  }
-
-  @include respond(phone) {
-    height: unset;
-    min-height: unset;
   }
 
   &__content {
     position: relative;
     z-index: 1;
-    padding: 22rem 0 14rem 0;
-    max-width: 90rem;
-    width: 92%;
+    padding: 13.5rem 0 7rem;
+    max-width: 110rem;
+    width: 90%;
     margin: auto;
-    text-align: center;
+    text-align: left;
 
     @include respond(phone) {
-      padding: 16rem 0 11rem 0;
+      padding: 11rem 0 5.5rem;
     }
   }
 
   &__info {
-    margin: 3rem auto 0 auto;
-    max-width: 74rem;
+    margin-top: 2rem;
+    max-width: 68rem;
   }
   &__cta {
-    margin-top: 4rem;
-    text-align: center;
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
   }
 }
 
@@ -64,38 +53,26 @@
   background: $bg;
 
   &__content {
-    padding: 8rem 0;
-    max-width: 90rem;
+    padding: 7rem 0;
+    max-width: 110rem;
     margin: auto;
 
     &-title {
       font-weight: 700;
-      font-size: 2.6rem;
-      margin-bottom: 2.5rem;
+      font-size: 2.4rem;
+      letter-spacing: -0.4px;
+      margin-bottom: 1.8rem;
       color: $textPrimary;
-      position: relative;
-      padding-left: 1.6rem;
-
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.4rem;
-        bottom: 0.4rem;
-        width: 4px;
-        border-radius: 4px;
-        background: $accentGradient;
-      }
 
       @include respond(phone) {
-        font-size: 2.3rem;
+        font-size: 2.1rem;
       }
     }
   }
 
   &__showcase-img-cont {
     width: 100%;
-    margin-bottom: 6rem;
+    margin: 3rem 0 4.5rem;
     border-radius: $radiusLg;
     overflow: hidden;
     border: 1px solid $border;
@@ -108,41 +85,34 @@
   }
   &__content-main {
     width: 100%;
-    max-width: 72rem;
-    margin: auto;
+    max-width: 74rem;
   }
   &__desc {
-    margin: 0 0 7rem 0;
+    margin: 0 0 5.5rem 0;
 
     &-para {
-      font-size: 1.8rem;
-      line-height: 1.85;
+      font-size: 1.65rem;
+      line-height: 1.8;
       color: $textSecondary;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
 
       strong {
         color: $textPrimary;
+        font-weight: 600;
       }
     }
   }
   &__tools-used {
-    margin: 0 0 7rem 0;
+    margin: 0 0 5.5rem 0;
   }
   &__links {
-    margin: 0 0;
+    margin: 0;
     &-btn {
-      margin-right: 2rem;
+      margin-right: 1.2rem;
       @include respond(phone) {
         margin-right: 0;
-        width: 70%;
-        margin-bottom: 2rem;
-        text-align: center;
-      }
-      &:last-child {
-        margin: 0;
-        @include respond(phone) {
-          margin: 0;
-        }
+        width: 100%;
+        margin-bottom: 1.2rem;
       }
     }
   }

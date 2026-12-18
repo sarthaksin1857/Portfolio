@@ -1,22 +1,9 @@
 // ============================================================
-//  WHAT I DO  /  TABLEFLOW WORK SECTION
+//  TABLEFLOW WORK SECTION
 // ============================================================
 .work {
   position: relative;
   background: $bg;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 55% 60% at 50% 0%,
-      rgba(75, 139, 255, 0.1),
-      transparent 65%
-    );
-    pointer-events: none;
-  }
 
   .main-container {
     position: relative;
@@ -24,221 +11,230 @@
   }
 
   &__lead {
-    max-width: 74rem;
-    margin: -3rem auto 6rem;
-    text-align: center;
-    font-size: 1.9rem;
-    line-height: 1.8;
+    max-width: 72rem;
+    margin: -1.6rem 0 4.2rem;
+    font-size: 1.75rem;
+    line-height: 1.75;
     color: $textSecondary;
 
     strong {
       color: $textPrimary;
-      font-weight: 700;
+      font-weight: 600;
     }
     .work__hl {
-      color: $accentCyan;
+      color: $accentBlue;
+      font-weight: 600;
+    }
+
+    @include respond(phone) {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__subheading {
+    margin: 6rem 0 2.6rem;
+
+    &-eyebrow {
+      display: block;
+      font-family: $fontMono;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: $accentBlue;
+      margin-bottom: 0.8rem;
+    }
+
+    &-title {
+      font-size: 2.5rem;
       font-weight: 700;
-    }
+      letter-spacing: -0.5px;
+      color: $textPrimary;
 
-    @include respond(phone) {
-      font-size: 1.7rem;
-    }
-  }
-
-  &__grid {
-    margin-top: 7rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.4rem;
-
-    @include respond(tab-port) {
-      grid-template-columns: 1fr;
-      max-width: 52rem;
-      margin-left: auto;
-      margin-right: auto;
+      @include respond(phone) {
+        font-size: 2.1rem;
+      }
     }
   }
 
-  // 2 x 2 impact stats
-  &__grid--stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    max-width: 86rem;
-    margin-left: auto;
-    margin-right: auto;
-
-    @include respond(phone) {
-      grid-template-columns: 1fr;
-      max-width: 42rem;
-    }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    margin-top: 3.6rem;
   }
-
 }
 
 // ------------------------------------------------------------
-//  ANIMATED PIPELINE:  Kafka  ->  Tableflow  ->  Iceberg
+//  ANIMATED PIPELINE: Kafka -> Tableflow -> Iceberg + Delta
 // ------------------------------------------------------------
 .pipeline {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0;
-  padding: 4rem 2rem;
+  padding: 3.4rem 2.4rem;
   border: 1px solid $border;
   border-radius: $radiusLg;
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.6), rgba(12, 17, 32, 0.6));
+  background: var(--pipeline-bg);
 
   @include respond(tab-port) {
     flex-direction: column;
-    padding: 4rem 2rem;
+    padding: 3.4rem 2rem;
   }
 
   &__node {
     flex: 0 0 auto;
-    width: 21rem;
+    width: 20rem;
     text-align: center;
-    padding: 2.6rem 1.8rem;
+    padding: 2.2rem 1.6rem;
     border-radius: $radiusLg;
     background: $surface;
     border: 1px solid $border;
-    animation: nodeGlow 6s ease-in-out infinite;
 
     @include respond(tab-port) {
       width: 100%;
-      max-width: 30rem;
+      max-width: 29rem;
     }
 
     &--tableflow {
-      animation-delay: 1s;
-      border-color: rgba(75, 139, 255, 0.35);
-    }
-    &--iceberg {
-      animation-delay: 2s;
-    }
-    &--delta {
-      animation-delay: 2.6s;
+      border-color: var(--accent-border);
+      box-shadow: $glow;
     }
   }
 
   &__badge {
-    width: 5.4rem;
-    height: 5.4rem;
-    margin: 0 auto 1.6rem;
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1.4rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    font-size: 2.6rem;
-    background: $accentGradientSoft;
-    border: 1px solid $borderStrong;
+    border-radius: 12px;
+    background: $bgAlt;
+    border: 1px solid $border;
   }
 
   &__badge--brand {
     background: #fff;
-    border-color: #fff;
+    border-color: rgba(17, 19, 21, 0.12);
   }
 
   &__logo {
-    width: 3rem;
-    height: 3rem;
+    width: 2.8rem;
+    height: 2.8rem;
     display: block;
 
     &--img {
-      width: 4rem;
-      height: 4rem;
+      width: 3.6rem;
+      height: 3.6rem;
       object-fit: contain;
+    }
+
+    &--kafka {
+      line,
+      circle {
+        stroke: var(--kafka-stroke);
+      }
     }
   }
 
   &__label {
     display: block;
-    font-size: 1.7rem;
-    font-weight: 700;
+    font-size: 1.55rem;
+    font-weight: 600;
     color: $textPrimary;
-    letter-spacing: 0.3px;
   }
   &__sub {
     display: block;
-    margin-top: 0.5rem;
-    font-size: 1.3rem;
+    margin-top: 0.4rem;
+    font-family: $fontMono;
+    font-size: 1.1rem;
     color: $textMuted;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.7px;
   }
 
-  // connecting wire between two nodes
   &__wire {
     flex: 1 1 auto;
     position: relative;
-    min-width: 7rem;
-    height: 3px;
-    margin: 0 -0.5rem;
+    min-width: 6.5rem;
+    height: 2px;
+    margin: 0 -0.4rem;
     background: linear-gradient(
       90deg,
-      rgba(75, 139, 255, 0.05),
-      rgba(75, 139, 255, 0.45),
-      rgba(34, 211, 238, 0.45),
-      rgba(34, 211, 238, 0.05)
+      transparent,
+      var(--accent-border),
+      var(--accent-border),
+      transparent
     );
-    border-radius: 3px;
 
     @include respond(tab-port) {
-      width: 3px;
+      width: 2px;
       min-width: unset;
-      height: 6rem;
-      margin: -0.5rem 0;
+      height: 5.5rem;
+      margin: -0.4rem 0;
       background: linear-gradient(
         180deg,
-        rgba(75, 139, 255, 0.05),
-        rgba(75, 139, 255, 0.45),
-        rgba(34, 211, 238, 0.45),
-        rgba(34, 211, 238, 0.05)
+        transparent,
+        var(--accent-border),
+        transparent
       );
     }
   }
 
-  // ---- fork: Tableflow -> two outputs at once ----
   &__fork {
     position: relative;
     flex: 0 0 auto;
-    width: 6rem;
+    width: 5.5rem;
     align-self: stretch;
 
-    // horizontal stub from Tableflow to the vertical trunk
     &::before {
       content: '';
       position: absolute;
-      left: -0.5rem;
+      left: -0.4rem;
       right: 0;
       top: 50%;
-      height: 3px;
-      margin-top: -1.5px;
-      border-radius: 3px;
-      background: linear-gradient(
-        90deg,
-        rgba(75, 139, 255, 0.08),
-        rgba(75, 139, 255, 0.5)
-      );
+      height: 2px;
+      margin-top: -1px;
+      background: var(--accent-border);
     }
-    // vertical trunk connecting the two branch wires (25% -> 75%)
     &::after {
       content: '';
       position: absolute;
       right: 0;
       top: 25%;
       height: 50%;
-      width: 3px;
-      border-radius: 3px;
-      background: linear-gradient(
-        180deg,
-        rgba(34, 211, 238, 0.5),
-        rgba(75, 139, 255, 0.5),
-        rgba(34, 211, 238, 0.5)
-      );
+      width: 2px;
+      background: var(--accent-border);
     }
 
     @include respond(tab-port) {
-      display: none;
+      width: 100%;
+      max-width: 34rem;
+      height: 3.4rem;
+      align-self: center;
+
+      // Vertical stub down from Tableflow
+      &::before {
+        left: 50%;
+        right: auto;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        margin-top: 0;
+        margin-left: -1px;
+      }
+
+      // Horizontal bar splitting to the two side-by-side outputs
+      &::after {
+        left: 25%;
+        right: 25%;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        height: 2px;
+      }
     }
   }
 
@@ -247,11 +243,16 @@
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    min-height: 34rem;
+    min-height: 31rem;
 
     @include respond(tab-port) {
       width: 100%;
+      max-width: 34rem;
       min-height: unset;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: start;
     }
   }
 
@@ -262,18 +263,34 @@
     align-items: center;
 
     @include respond(tab-port) {
-      flex: 0 0 auto;
+      flex: unset;
       flex-direction: column;
       align-items: center;
+      width: 100%;
+
+      .pipeline__node {
+        width: 100%;
+        max-width: none;
+        padding: 1.8rem 1rem;
+      }
+
+      .pipeline__label {
+        font-size: 1.35rem;
+      }
+
+      .pipeline__sub {
+        font-size: 1rem;
+      }
     }
   }
 
   &__wire--branch {
-    min-width: 5rem;
+    min-width: 4.5rem;
     margin-left: 0;
 
     @include respond(tab-port) {
-      margin-left: auto;
+      margin: 0 auto;
+      height: 3.8rem;
     }
   }
 
@@ -281,13 +298,13 @@
     position: absolute;
     top: 50%;
     left: -6%;
-    width: 10px;
-    height: 10px;
-    margin-top: -5px;
-    margin-left: -5px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    margin-left: -4px;
     border-radius: 50%;
-    background: $accentCyan;
-    box-shadow: 0 0 12px 2px rgba(34, 211, 238, 0.9);
+    background: $accentBlue;
+    box-shadow: 0 0 10px 1px var(--accent-border);
     animation: flowX 2.6s linear infinite;
 
     &:nth-child(2) {
@@ -306,64 +323,565 @@
 }
 
 // ============================================================
-//  IMPACT STAT TILES
+//  TELEMETRY / SCALE METRICS STRIP
 // ============================================================
-.stat {
+.metrics-strip {
+  margin-top: 2.8rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   background: $surface;
   border: 1px solid $border;
   border-radius: $radiusLg;
-  padding: 3.4rem 3rem;
-  transition: border-color 0.35s ease, transform 0.35s ease,
-    background 0.35s ease;
+  overflow: hidden;
 
-  &:hover {
-    border-color: rgba(75, 139, 255, 0.4);
-    transform: translateY(-6px);
-    background: $surface2;
+  @include respond(tab-port) {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  &__num {
-    font-size: 5.4rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -1px;
-    background: $accentGradient;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+  @include respond(phone) {
+    grid-template-columns: 1fr;
+  }
 
-    @include respond(phone) {
-      font-size: 4.8rem;
+  &__item {
+    padding: 2.6rem 2.2rem;
+    position: relative;
+    transition: background 0.2s ease;
+
+    &:not(:last-child) {
+      border-right: 1px solid $border;
     }
 
-    &--text {
-      font-size: 4.6rem;
-      @include respond(phone) {
-        font-size: 4rem;
+    &:hover {
+      background: $surface2;
+    }
+
+    @include respond(tab-port) {
+      border-right: none !important;
+      border-bottom: 1px solid $border;
+
+      &:nth-child(odd) {
+        border-right: 1px solid $border !important;
+      }
+      &:nth-last-child(-n + 2) {
+        border-bottom: none;
+      }
+    }
+
+    @include respond(phone) {
+      border-right: none !important;
+      border-bottom: 1px solid $border !important;
+      &:last-child {
+        border-bottom: none !important;
       }
     }
   }
-  &__prefix {
-    font-size: 3.4rem;
+
+  &__num {
+    font-family: $fontMono;
+    font-size: 3.1rem;
     font-weight: 700;
-  }
-  &__unit {
-    font-size: 2.4rem;
-    font-weight: 700;
-    margin-left: 0.4rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: $textPrimary;
   }
 
   &__label {
-    margin-top: 1.8rem;
-    font-size: 1.8rem;
-    font-weight: 700;
+    margin-top: 0.8rem;
+    font-size: 1.45rem;
+    font-weight: 600;
     color: $textPrimary;
   }
+
+  &__sub {
+    margin-top: 0.35rem;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: $textMuted;
+  }
+}
+
+// ============================================================
+//  ENGINEERING PILLARS (2x2 NARRATIVE CARDS)
+// ============================================================
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+
+  @include respond(tab-port) {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radiusLg;
+    padding: 2.8rem;
+    box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background 0.3s ease, box-shadow 0.35s ease;
+
+    &:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-6px);
+      background: $surface2;
+      box-shadow: $cardShadow, $glow;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.4rem;
+  }
+
+  &__icon {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: $accentBlue;
+
+    svg {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+  }
+
+  &__tag {
+    font-family: $fontMono;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: $textMuted;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: $textPrimary;
+    margin-bottom: 1.1rem;
+  }
+
   &__desc {
-    margin-top: 1rem;
     font-size: 1.55rem;
     line-height: 1.7;
     color: $textSecondary;
+    margin-bottom: 2.2rem;
+    flex: 1 1 auto;
+
+    strong {
+      color: $textPrimary;
+      font-weight: 600;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  &__chip {
+    font-family: $fontMono;
+    font-size: 1.15rem;
+    color: $textMuted;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    background: $bgAlt;
+    border: 1px solid $border;
+  }
+}
+
+// ============================================================
+//  CAREER PROGRESSION & OPEN SOURCE BAND
+// ============================================================
+.work-meta {
+  margin-top: 2.4rem;
+  padding: 2.2rem 2.8rem;
+  border-radius: $radiusLg;
+  background: $surface;
+  border: 1px solid $border;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.8rem;
+  align-items: center;
+
+  @include respond(tab-port) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  &__label {
+    font-family: $fontMono;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: $textMuted;
+    margin-bottom: 0.9rem;
+  }
+
+  &__timeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.2rem;
+    font-size: 1.4rem;
+    color: $textSecondary;
+
+    strong {
+      color: $textPrimary;
+      font-weight: 600;
+    }
+
+    .work-meta__date {
+      font-family: $fontMono;
+      font-size: 1.15rem;
+      color: $textMuted;
+      margin-left: 0.4rem;
+    }
+
+    .work-meta__arrow {
+      color: $accentBlue;
+      font-family: $fontMono;
+    }
+  }
+
+  &__oss {
+    border-left: 1px solid $border;
+    padding-left: 2.8rem;
+
+    @include respond(tab-port) {
+      border-left: none;
+      border-top: 1px solid $border;
+      padding-left: 0;
+      padding-top: 1.8rem;
+    }
+  }
+
+  &__oss-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  &__oss-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.3rem;
+    color: $textSecondary;
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    background: $bgAlt;
+    border: 1px solid $border;
+
+    strong {
+      color: $textPrimary;
+      font-weight: 600;
+    }
+  }
+}
+
+// ============================================================
+//  DEEP-DIVE CASE STUDY (tableflow.html)
+// ============================================================
+.deepdive-hero {
+  position: relative;
+  overflow: hidden;
+  background: $bg;
+  padding: 13.5rem 0 7.5rem;
+
+  @include respond(phone) {
+    padding: 11rem 0 5.5rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 75% at 50% 25%,
+      #000 45%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 85% 75% at 50% 25%,
+      #000 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 55% at 75% 25%,
+      var(--accent-soft),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .main-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 5rem;
+    align-items: center;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+      gap: 3.6rem;
+    }
+  }
+}
+
+.deepdive-toc {
+  background: $surface;
+  border: 1px solid $borderStrong;
+  border-radius: $radiusLg;
+  overflow: hidden;
+  box-shadow: $cardShadow, $glow;
+  will-change: transform;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.3rem 2rem;
+    border-bottom: 1px solid $border;
+    background: $bgAlt;
+    font-family: $fontMono;
+    font-size: 1.15rem;
+    color: $textMuted;
+  }
+
+  &__list {
+    padding: 0.6rem 1.4rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 1.15rem 1rem;
+    border-radius: 8px;
+    font-size: 1.4rem;
+    color: $textSecondary;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $surface2;
+      color: $textPrimary;
+      transform: translateX(3px);
+
+      .deepdive-toc__arrow {
+        color: $accentBlue;
+      }
+    }
+  }
+
+  &__num {
+    font-family: $fontMono;
+    font-size: 1.15rem;
+    color: $accentBlue;
+    margin-right: 1rem;
+  }
+
+  &__arrow {
+    font-family: $fontMono;
+    font-size: 1.25rem;
+    color: $textMuted;
+    transition: color 0.2s ease;
+  }
+}
+
+.deepdive-body {
+  background: $bg;
+  padding: 2rem 0 9rem;
+}
+
+.deepdive-layout {
+  margin-top: 5.5rem;
+  display: grid;
+  grid-template-columns: 24rem 1fr;
+  gap: 4.5rem;
+  align-items: start;
+
+  @include respond(tab-port) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.deepdive-nav {
+  position: sticky;
+  top: 9.2rem;
+  padding: 2rem;
+  border-radius: $radiusLg;
+  background: $surface;
+  border: 1px solid $border;
+
+  @include respond(tab-port) {
+    display: none;
+  }
+
+  &__label {
+    font-family: $fontMono;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: $textMuted;
+    margin-bottom: 1.2rem;
+    padding-left: 1rem;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: $textSecondary;
+    border-left: 2px solid transparent;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+
+    span {
+      font-family: $fontMono;
+      font-size: 1.1rem;
+      color: $textMuted;
+    }
+
+    &:hover {
+      color: $textPrimary;
+      background: $surface2;
+    }
+
+    &--active {
+      color: $textPrimary;
+      background: var(--accent-soft);
+      border-left-color: $accentBlue;
+
+      span {
+        color: $accentBlue;
+      }
+    }
+  }
+}
+
+.deepdive-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2.6rem;
+}
+
+.deepdive-card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radiusLg;
+  padding: 3.4rem 3.6rem;
+  scroll-margin-top: 9rem;
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-4px);
+    background: $surface2;
+    box-shadow: $cardShadow, $glow;
+  }
+
+  @include respond(phone) {
+    padding: 2.6rem 2.2rem;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+  }
+
+  &__title {
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: $textPrimary;
+    margin-bottom: 1.6rem;
+
+    @include respond(phone) {
+      font-size: 2rem;
+    }
+  }
+
+  &__para {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: $textSecondary;
+    margin-bottom: 1.6rem;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: $textPrimary;
+      font-weight: 600;
+    }
+  }
+
+  &__highlights {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid $border;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: $fontMono;
+    font-size: 1.2rem;
+    color: $textSecondary;
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    background: $bgAlt;
+    border: 1px solid $border;
+
+    strong {
+      color: $accentBlue;
+      font-weight: 700;
+    }
+  }
+}
+
+.deepdive {
+  &__metrics {
+    margin: 0;
   }
 }

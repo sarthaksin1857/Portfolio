@@ -1,86 +1,57 @@
 .main-footer {
-  background: $bgAlt;
+  background: $bg;
   color: $textPrimary;
   border-top: 1px solid $border;
 
   &__upper {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 8rem 0;
-    @include respond(tab-port) {
-      padding: 6rem 0;
-    }
+    padding: 4.5rem 0;
     @include respond(phone) {
-      display: block;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2.4rem;
     }
   }
 
   &__row-1 {
     order: 2;
-    @include respond(tab-port) {
-      margin-bottom: 5rem;
-    }
   }
   &__row-2 {
-    width: 40%;
     order: 1;
-    max-width: 50rem;
-    @include respond(tab-port) {
-      width: 100%;
-    }
-  }
-
-  &__short-desc {
-    margin-top: 2rem;
-    color: $textSecondary;
-    font-size: 1.5rem;
-    line-height: 1.7;
   }
 
   &__social-cont {
-    margin-top: 2rem;
+    margin-top: 1.2rem;
     display: flex;
-    gap: 1.2rem;
+    gap: 1rem;
   }
 
   &__icon {
-    width: 2.4rem;
-    padding: 1rem;
+    width: 2rem;
+    padding: 0.9rem;
     box-sizing: content-box;
     border: 1px solid $border;
-    border-radius: 50%;
+    border-radius: 8px;
     background: $surface;
-    transition: border-color 0.25s ease, transform 0.25s ease,
-      background 0.25s ease;
+    filter: var(--icon-filter);
+    transition: border-color 0.2s ease, transform 0.2s ease,
+      background 0.2s ease;
 
     &:hover {
-      border-color: rgba(75, 139, 255, 0.5);
+      border-color: $borderStrong;
       background: $surface2;
-      transform: translateY(-3px);
-    }
-    &--mr-none {
-      margin-right: 0;
+      transform: translateY(-2px);
     }
   }
 
   &__lower {
-    padding: 3.5rem 0;
+    padding: 2.4rem 0;
     border-top: 1px solid $border;
     color: $textMuted;
-    font-size: 1.3rem;
-    text-align: center;
-    a {
-      color: $textSecondary;
-      text-decoration: none;
-      font-weight: 700;
-      margin-left: 4px;
-      transition: color 0.25s;
-      &:hover {
-        color: $accentBlue;
-      }
-    }
-    @include respond(tab-port) {
-      padding: 3rem 0;
-    }
+    font-family: $fontMono;
+    font-size: 1.25rem;
+    text-align: left;
   }
 }
