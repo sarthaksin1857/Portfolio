@@ -159,7 +159,7 @@
                 <span class="deepdive-toc__arrow">↓</span>
               </a>
               <a href="#efficiency" class="deepdive-toc__item">
-                <span><span class="deepdive-toc__num">04</span>Scheduling, Cost &amp; Resilience</span>
+                <span><span class="deepdive-toc__num">04</span>Scheduling, Scaling &amp; Resilience</span>
                 <span class="deepdive-toc__arrow">↓</span>
               </a>
               <a href="#foundations" class="deepdive-toc__item">
@@ -335,24 +335,25 @@
                 </div>
                 <span class="pillars__tag">04 / Cloud Efficiency &amp; Reliability</span>
               </div>
-              <h2 class="deepdive-card__title">Scheduling, Cost &amp; Production Resilience</h2>
+              <h2 class="deepdive-card__title">Scheduling, Scaling &amp; Production Resilience</h2>
               <p class="deepdive-card__para">
-                I cut annualized cloud spend by <strong>$1.6M+ (33%)</strong> by introducing
-                <strong>KEDA custom-metric HPA</strong> and right-sizing compute and storage
-                profiles without losing throughput. Earlier, I built CPU- and disk-aware
-                Kubernetes scheduling that raised <strong>CPU utilization 4x</strong> and
-                eliminated OOMs under high concurrency, with zero-downtime rollouts at
+                I built <strong>dynamic metrics-based scaling</strong> using
+                <strong>KEDA custom-metric HPA</strong> and right-sized compute and storage
+                profiles for highly efficient resource utilization without losing throughput.
+                Earlier, I built CPU- and disk-aware Kubernetes scheduling that raised
+                <strong>CPU utilization 4x</strong> with stable memory headroom under high
+                concurrency, enabling <strong>zero-downtime rollouts</strong> at
                 <strong>99.99% availability</strong>.
               </p>
               <p class="deepdive-card__para">
                 To harden quality, I built an internal test-container suite unblocking
                 <strong>3+ downstream teams</strong>, deployed Terraform-provisioned soak
-                testing to catch silent data corruption, and led Sev-1/2 incident mitigations
-                using <strong>automated LLM RCA agents</strong> that synthesize cross-service
-                logs and traces to cut MTTR by <strong>30%</strong>.
+                testing to validate end-to-end data integrity, and accelerated production
+                incident response using <strong>automated LLM RCA agents</strong> that
+                synthesize cross-service logs and traces to cut MTTR by <strong>30%</strong>.
               </p>
               <div class="deepdive-card__highlights">
-                <span class="deepdive-card__stat"><strong>$1.6M+</strong> saved/yr (33%)</span>
+                <span class="deepdive-card__stat"><strong>Zero-downtime</strong> rollouts (99.99%)</span>
                 <span class="deepdive-card__stat"><strong>4x</strong> K8s CPU utilization</span>
                 <span class="deepdive-card__stat"><strong>30%</strong> MTTR reduction</span>
               </div>
